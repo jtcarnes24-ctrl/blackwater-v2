@@ -52,6 +52,20 @@ export function Nav() {
   const [tone, setTone] = useState('on-dark')
   const { openApply } = useApply()
   const menuBtn = useRef(null)
+  // Bare type has nothing behind it, so once the page moves the words would
+  // sit on top of content. Past the top, a soft fade in the page's own colour
+  // sits behind them. The bar never hides: Jack wants it on screen the moment
+  // the homepage video lands (Nov 28 2026). At the very top it is plain type
+  // on the hero, as in the reference.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    let raf = 0
+    const run = () => { raf = 0; setScrolled(window.scrollY > 80) }
+    const on = () => { if (!raf) raf = requestAnimationFrame(run) }
+    run()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => { window.removeEventListener('scroll', on); if (raf) cancelAnimationFrame(raf) }
+  }, [])
 
   // Sample what is actually painted behind the bar, just below it, at both
   // edges, and pick the ink that reads on it.
@@ -146,51 +160,40 @@ export function Nav() {
   return (
     <>
       <style>{`
-        /* Header after the Sonar reference (Nov 24 2026): one floating pill,
-           centred at the top, holding the mark and name, the page links as
-           small chips, and a white Apply button. Phones keep the mark and a
-           MENU chip; the links fold into the panel below. */
+        /* Header after the NESTORA reference (Nov 28 2026): no bar, no chips.
+           The mark sits alone top left, the page links are plain small type
+           dead centre, and "Apply now" is a quiet text link on the right (the
+           reference keeps a phone number in that slot). Phones keep the mark
+           and a plain "Menu"; the links fold into the panel below. */
         .hdr { position:fixed; top:0; left:0; right:0; z-index:100; pointer-events:none;
-               height:clamp(64px,6vw,84px); padding:0 clamp(1rem,2.6vw,2rem);
-               display:flex; align-items:center; justify-content:center;
-               font-family:'Inter',system-ui,sans-serif; font-size:.8rem; font-weight:400; letter-spacing:-.01em;
+               height:clamp(64px,6vw,84px); padding:0 clamp(1.25rem,3.4vw,3rem);
+               display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+               font-family:'Inter',system-ui,sans-serif; font-size:.8rem; font-weight:400; letter-spacing:-.005em;
                color:#fff; transition:color .35s ease; }
         .hdr[data-tone='on-light'] { color:#141414; }
-        .hdr-bar { pointer-events:auto; display:flex; align-items:center; gap:4px; padding:5px;
-               border-radius:14px; background:rgba(22,24,28,.72); border:1px solid rgba(255,255,255,.12);
-               transition:background .35s ease, border-color .35s ease, opacity .5s ease .15s; }
-        @media (hover:hover) {
-          .hdr-bar { background:rgba(22,24,28,.42); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
-        }
-        .hdr[data-tone='on-light'] .hdr-bar { background:rgba(255,255,255,.78); border-color:rgba(0,0,0,.08); }
-        .hdr a, .hdr button { color:inherit; text-decoration:none; background:none;
-               border:0; font:inherit; letter-spacing:inherit; cursor:pointer; }
-        .hdr-brand { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .9rem .35rem .45rem;
-               border-radius:10px; font-weight:500; font-size:.85rem; }
-        .hdr-brand .hdr-word { letter-spacing:-.01em; }
-        .hdr-mark { width:24px; }
-        .hdr-links { display:flex; gap:4px; list-style:none; margin:0; padding:0; }
-        .hdr-links a { display:block; padding:.5rem .85rem; border-radius:10px; background:rgba(255,255,255,.07);
-               transition:background .2s ease; }
-        .hdr-links a:hover { background:rgba(255,255,255,.16); }
-        .hdr[data-tone='on-light'] .hdr-links a { background:rgba(0,0,0,.05); }
-        .hdr[data-tone='on-light'] .hdr-links a:hover { background:rgba(0,0,0,.1); }
-        .hdr .hdr-pill { display:inline-flex; align-items:center; gap:.5rem; margin-left:clamp(.5rem,2vw,1.75rem);
-               padding:.5rem .55rem .5rem 1rem; border-radius:10px; background:#fff; color:#0b0b0b; font-weight:500;
-               transition:background .3s ease, color .3s ease; }
-        .hdr-pill i { display:grid; place-items:center; width:22px; height:22px; border-radius:6px;
-               background:#0b0b0b; color:#fff; transition:transform .3s cubic-bezier(.22,1,.36,1); }
-        .hdr .hdr-pill:hover i { transform:rotate(45deg); }
-        .hdr[data-tone='on-light'] .hdr-pill { background:#0b0b0b; color:#fff; }
-        .hdr[data-tone='on-light'] .hdr-pill i { background:#fff; color:#0b0b0b; }
-        .hdr-menu { display:none; text-transform:uppercase; letter-spacing:.06em; font-size:.75rem; font-weight:500;
-               padding:.5rem .9rem; border-radius:10px; background:rgba(255,255,255,.1); }
-        .hdr[data-tone='on-light'] .hdr-menu { background:rgba(0,0,0,.06); }
+        .hdr::before { content:''; position:absolute; inset:0 0 -28px; z-index:-1; pointer-events:none;
+               background:linear-gradient(rgba(8,8,8,.88) 55%, rgba(8,8,8,0)); opacity:0; transition:opacity .35s ease; }
+        .hdr[data-tone='on-light']::before { background:linear-gradient(rgba(250,250,250,.92) 55%, rgba(250,250,250,0)); }
+        .hdr.is-scrolled::before { opacity:1; }
+        /* Over the homepage video the footage is dark already; no fade. */
+        html[data-hdr-lock] .hdr::before { opacity:0; }
+        .hdr a, .hdr button { pointer-events:auto; color:inherit; text-decoration:none; background:none;
+               border:0; padding:0; font:inherit; letter-spacing:inherit; cursor:pointer; }
+        .hdr-brand { justify-self:start; display:inline-flex; align-items:center; padding:.4rem 0; }
+        .hdr-mark { width:30px; }
+        .hdr-links { display:flex; gap:clamp(2rem,4.4vw,4.5rem); list-style:none; margin:0; padding:0; }
+        .hdr-links a, .hdr .hdr-apply, .hdr-menu { display:inline-block; padding:.5rem 0; transition:opacity .2s ease; }
+        .hdr-links a:hover, .hdr .hdr-apply:hover, .hdr-menu:hover { opacity:.6; }
+        .hdr .hdr-apply, .hdr-menu { justify-self:end; }
+        .hdr .hdr-apply { display:inline-flex; align-items:center; gap:.35rem; }
+        .hdr-apply .mnu-arrow { width:13px; height:13px; transition:transform .3s cubic-bezier(.22,1,.36,1); }
+        .hdr .hdr-apply:hover .mnu-arrow { transform:translate(2px,-2px); }
+        .hdr-menu { display:none; }
         .hdr a:focus-visible, .hdr button:focus-visible { outline:1px solid currentColor; outline-offset:4px; }
         /* The flying preloader mark lands here, so the real one waits for it. */
-        html.bw-preloading .hdr-mark, html.bw-preloading .hdr-links, html.bw-preloading .hdr-bar,
-        html.bw-preloading .hdr-menu, html.bw-preloading .hdr-pill { opacity:0; }
-        .hdr-links, .hdr-menu, .hdr-pill { transition:opacity .5s ease .15s; }
+        html.bw-preloading .hdr-mark, html.bw-preloading .hdr-links,
+        html.bw-preloading .hdr-menu, html.bw-preloading .hdr-apply { opacity:0; }
+        .hdr-links, .hdr-menu, .hdr-apply { transition:opacity .5s ease .15s; }
 
         .mnu-scrim { position:fixed; inset:0; z-index:110; background:rgba(0,0,0,.18);
                      opacity:0; pointer-events:none; transition:opacity .5s cubic-bezier(.3,0,0,1); }
@@ -233,37 +236,34 @@ export function Nav() {
 
         /* Tablets and phones: links and pill fold into the MENU panel. */
         @media (max-width:899px) {
-          .hdr-links, .hdr .hdr-pill { display:none; }
+          .hdr { grid-template-columns:1fr auto; }
+          .hdr-nav, .hdr .hdr-apply { display:none; }
           .hdr-menu { display:inline-block; }
-          .hdr { justify-content:stretch; }
-          .hdr-bar { width:100%; justify-content:space-between; }
-          .hdr-brand .hdr-word { display:none; }
         }
         @media (max-width:767px) {
           .mnu { width:100vw; min-width:0; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .mnu, .mnu-item, .mnu-scrim { transition:none; }
+          .mnu, .mnu-item, .mnu-scrim, .hdr { transition:none; }
         }
       `}</style>
 
-      <header className="hdr" data-tone={tone}>
-        <div className="hdr-bar">
-          <a href="/#hero" className="hdr-brand" aria-label="BlackWater Marketing, home" onClick={toHero}>
-            <BrandMark className="hdr-mark" />
-            <span className="hdr-word" aria-hidden="true">BlackWater</span>
-          </a>
+      <header className={`hdr${scrolled ? ' is-scrolled' : ''}`} data-tone={tone}>
+        <a href="/#hero" className="hdr-brand" aria-label="BlackWater Marketing, home" onClick={toHero}>
+          <BrandMark className="hdr-mark" />
+        </a>
+        <nav className="hdr-nav" aria-label="Main">
           <ul className="hdr-links">
             {PRIMARY.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
           </ul>
-          <button type="button" className="hdr-pill" onClick={openApply}>
-            Apply now <i><Arrow diagonal /></i>
-          </button>
-          <button ref={menuBtn} type="button" className="hdr-menu" aria-expanded={open} aria-controls="site-menu"
-                  onClick={() => setOpen(true)}>
-            Menu
-          </button>
-        </div>
+        </nav>
+        <button type="button" className="hdr-apply" onClick={openApply}>
+          Apply now <Arrow diagonal />
+        </button>
+        <button ref={menuBtn} type="button" className="hdr-menu" aria-expanded={open} aria-controls="site-menu"
+                onClick={() => setOpen(true)}>
+          Menu
+        </button>
       </header>
 
       <div className={`mnu-scrim${open ? ' is-open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
