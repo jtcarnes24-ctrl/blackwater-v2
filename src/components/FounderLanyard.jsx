@@ -139,37 +139,48 @@ export function FounderLanyard() {
     && window.matchMedia('(max-width: 899px), (hover: none)').matches)
 
   // Building the card art and starting the 3D scene is one heavy burst of
-  // work. At page load it landed on top of the hero; started only on
-  // approach, it landed mid-scroll (a measured ~150ms hitch at phone speed).
-  // So it runs in the background a few seconds after the page settles, in
-  // two idle slices, or straight away if someone gets close before that.
+  // work. At page load it landed on top of the hero; on a timer it landed
+  // mid-hero; started on approach alone it landed mid-scroll. So it starts
+  // on approach, but only in a pause in the scrolling (see whenStill).
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    let on = true, started = false, timer = 0
+    let on = true, started = false, near = false, timer = 0, lastScroll = 0
     const idle = (fn) => (window.requestIdleCallback
-      ? window.requestIdleCallback(fn, { timeout: 2000 })
+      ? window.requestIdleCallback(fn, { timeout: 1500 })
       : setTimeout(fn, 1))
+    /* Dec 4 2026: the old timer started the scene 3.5s after load wherever
+       the visitor was, which on a phone meant halfway through the hero clip.
+       Measured: a 500ms freeze at 4x phone CPU, mid-scroll. Now it waits
+       until the section is within reach AND the page has stopped scrolling
+       for a moment, so the heavy setup never lands on a moving page. */
+    const onScroll = () => { lastScroll = performance.now() }
+    const whenStill = (fn) => {
+      const wait = 220 - (performance.now() - lastScroll)
+      if (wait <= 0) idle(() => {
+        // A scroll that began while waiting for idle time pushes it back again.
+        if (performance.now() - lastScroll < 220) whenStill(fn)
+        else fn()
+      })
+      else timer = setTimeout(() => whenStill(fn), wait)
+    }
     const start = () => {
       if (started) return
       started = true
-      io.disconnect(); clearTimeout(timer)
+      io.disconnect()
       // three.js is most of the homepage's JavaScript, so it is fetched here
       // with the card art instead of blocking first load.
       Promise.all([buildArt(), import('./ui/Lanyard/Lanyard')])
-        .then(([a, m]) => idle(() => { if (on) setArt({ ...a, Lanyard: m.default }) }))
+        .then(([a, m]) => whenStill(() => { if (on) setArt({ ...a, Lanyard: m.default }) }))
     }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) start() }, { rootMargin: '150% 0px' })
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || near) return
+      near = true
+      whenStill(start)
+    }, { rootMargin: '120% 0px' })
     io.observe(el)
-    const afterLoad = () => { timer = setTimeout(() => idle(start), 3500) }
-    if (document.documentElement.classList.contains('site-ready')) afterLoad()
-    else {
-      const mo = new MutationObserver(() => {
-        if (document.documentElement.classList.contains('site-ready')) { mo.disconnect(); afterLoad() }
-      })
-      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    }
-    return () => { on = false; io.disconnect(); clearTimeout(timer) }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { on = false; io.disconnect(); clearTimeout(timer); window.removeEventListener('scroll', onScroll) }
   }, [])
 
   return (

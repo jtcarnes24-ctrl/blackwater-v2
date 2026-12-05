@@ -92,6 +92,16 @@ export function HeroSection() {
     const frames = new Array(FRAMES).fill(null)   // unpacked ImageBitmaps
     const pending = new Set()
     const WIN = 10, KEEP = 8
+    /* Safari (and every browser on an iPhone, which are all Safari inside)
+       turns a Blob into an ImageBitmap on the main thread, so each frame it
+       unpacked mid-scroll stalled the scroll itself. There the frames are
+       unpacked with <img>.decode() instead, which Safari does off the main
+       thread; the earlier fetch has already put each file in the cache.
+       Chrome and Firefox keep the ImageBitmap path, measured smooth. */
+    const ua = navigator.userAgent
+    const webkit = /iP(hone|ad|od)/.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua))
+      || (/Safari\//.test(ua) && !/Chrome\/|Chromium|Edg\/|Android/.test(ua))
+    const release = (f) => { if (f.close) f.close(); else f.removeAttribute('src') }
     const pinned = (i) => i % KEEP === 0 || i === FRAMES - 1
     let p = 0, raf = 0, cw = 0, ch = 0, decoding = 0
     // What is on the canvas now, so a scroll that changes nothing draws
@@ -136,8 +146,9 @@ export function HeroSection() {
       return null
     }
     const cover = (img, alpha) => {
-      const s = Math.max(cw / img.width, ch / img.height)
-      const dw = img.width * s, dh = img.height * s
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height
+      const s = Math.max(cw / iw, ch / ih)
+      const dw = iw * s, dh = ih * s
       ctx.globalAlpha = alpha
       ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh)
     }
@@ -258,8 +269,15 @@ export function HeroSection() {
     const unpack = (i) => {
       if (frames[i] || pending.has(i) || !blobs[i] || decoding >= 3) return
       pending.add(i); decoding++
-      createImageBitmap(blobs[i])
-        .then((bm) => { if (cancelled) { bm.close(); return } frames[i] = bm; store(i) })
+      let job
+      if (webkit) {
+        const img = new Image()
+        img.decoding = 'async'
+        img.src = frameSrc(set, i)
+        job = img.decode().then(() => img)
+      } else job = createImageBitmap(blobs[i])
+      job
+        .then((bm) => { if (cancelled) { release(bm); return } frames[i] = bm; store(i) })
         .catch(() => {})
         .finally(() => { pending.delete(i); decoding--; if (!cancelled) unpackAround(Math.round(frameAt())) })
     }
@@ -268,7 +286,7 @@ export function HeroSection() {
     const unpackAround = (c) => {
       for (let d = 0; d <= WIN; d++) { unpack(c + d); unpack(c - d) }
       for (let i = 0; i < FRAMES; i++) {
-        if (frames[i] && !pinned(i) && Math.abs(i - c) > WIN + 6) { frames[i].close(); frames[i] = null }
+        if (frames[i] && !pinned(i) && Math.abs(i - c) > WIN + 6) { release(frames[i]); frames[i] = null }
       }
     }
     const loadNext = (k) => {
@@ -278,7 +296,8 @@ export function HeroSection() {
         .then((res) => (res.ok ? res.blob() : null))
         .then((b) => {
           if (cancelled || !b) return
-          blobs[i] = b
+          // Safari only needs to know the file is cached; it decodes from the URL.
+          blobs[i] = webkit ? true : b
           if (pinned(i) || Math.abs(i - frameAt()) <= WIN) unpack(i)
         })
         .catch(() => {})
@@ -317,7 +336,7 @@ export function HeroSection() {
     return () => {
       cancelled = true
       clearInterval(topUp)
-      frames.forEach((f) => f && f.close())
+      frames.forEach((f) => f && release(f))
       delete document.documentElement.dataset.hdrLock
       if (raf) cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)

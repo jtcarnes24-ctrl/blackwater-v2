@@ -69,17 +69,29 @@ export function ServicesGrid({
   const Heading = headingLevel
   const { openApply } = useApply()
   const rootRef = useRef(null)
-  // The animated orbs only play while the grid is on screen; otherwise each
+  // Each orb plays only while it is itself near the screen; otherwise it
   // shows its still frame. Seven animated WebPs decoding all the time was
-  // steady background work on phones, wherever on the page you were.
-  const [live, setLive] = useState(false)
+  // steady background work on phones, and on a phone, where the cards stack
+  // in one column, only one or two are ever in view (Dec 4 2026: was the
+  // whole grid at once).
+  const [live, setLive] = useState(() => new Set())
   useEffect(() => {
-    const el = rootRef.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: '200px 0px' })
-    io.observe(el)
+    const root = rootRef.current
+    if (!root) return
+    const orbs = [...root.querySelectorAll('.sg-orb')]
+    const io = new IntersectionObserver((entries) => {
+      setLive((prev) => {
+        const next = new Set(prev)
+        entries.forEach((e) => {
+          const k = orbs.indexOf(e.target)
+          if (e.isIntersecting) next.add(k); else next.delete(k)
+        })
+        return next
+      })
+    }, { rootMargin: '120px 0px' })
+    orbs.forEach((o) => io.observe(o))
     return () => io.disconnect()
-  }, [])
+  }, [limit])
   const items = limit ? SERVICES.slice(0, limit) : SERVICES
 
   useEffect(() => {
@@ -107,10 +119,18 @@ export function ServicesGrid({
     cells.forEach((c) => io.observe(c))
 
     // Anything already in view or scrolled past reveals immediately.
-    const sweep = () => cells.forEach((c, i) => {
-      const r = c.getBoundingClientRect()
-      if (r.top < window.innerHeight && r.bottom > -1) { show(c, i); io.unobserve(c) }
-    })
+    // Stops listening once every card has shown, instead of measuring all
+    // of them on every scroll event for the rest of the visit.
+    const sweep = () => {
+      let left = 0
+      cells.forEach((c, i) => {
+        if (c.getAttribute('data-revealed') === 'true') return
+        const r = c.getBoundingClientRect()
+        if (r.top < window.innerHeight && r.bottom > -1) { show(c, i); io.unobserve(c) }
+        else left++
+      })
+      if (!left) window.removeEventListener('scroll', sweep)
+    }
     sweep()
     window.addEventListener('scroll', sweep, { passive: true })
 
@@ -207,7 +227,7 @@ export function ServicesGrid({
         </header>
 
         <div className="sg-grid">
-          {items.map((s) => (
+          {items.map((s, k) => (
             <a className="sg-cell" href={s.href} key={s.label} data-reveal>
               <div className="sg-label">
                 <span className="sg-swatch" aria-hidden="true" />
@@ -216,7 +236,7 @@ export function ServicesGrid({
               <div className="sg-orb" aria-hidden="true">
                 <picture>
                   <source srcSet={`/orbs/${s.orb}-still.webp`} media="(prefers-reduced-motion: reduce)" />
-                  <img src={`/orbs/${s.orb}${live ? '' : '-still'}.webp`} alt="" width="96" height="96" loading="lazy" decoding="async" />
+                  <img src={`/orbs/${s.orb}${live.has(k) ? '' : '-still'}.webp`} alt="" width="96" height="96" loading="lazy" decoding="async" />
                 </picture>
               </div>
               <h3 className="sg-title">
