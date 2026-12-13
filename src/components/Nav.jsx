@@ -169,7 +169,7 @@ export function Nav() {
         .hdr-apply .mnu-arrow { width:13px; height:13px; transition:transform .3s cubic-bezier(.22,1,.36,1); }
         .hdr .hdr-apply:hover .mnu-arrow { transform:translate(2px,-2px); }
         /* Phones: a thin three-line icon opens the disc menu (DiscMenu.jsx). */
-        .hdr .hdr-menu { display:none; place-items:center; width:26px; height:26px; padding:0; position:relative;
+        .hdr .hdr-menu { display:none; place-items:center; width:31px; height:26px; padding:0; position:relative;
                          -webkit-tap-highlight-color:transparent; }
         .hdr-menu::before { content:''; position:absolute; inset:-9px; }
         .hdr-menu svg { display:block; }
@@ -207,8 +207,15 @@ export function Nav() {
         <button ref={menuBtn} type="button" className={`hdr-menu${open ? ' is-hidden' : ''}`} aria-label="Open menu"
                 aria-haspopup="dialog" aria-expanded={open} aria-controls="site-menu"
                 onClick={() => disc.current && disc.current.show()}>
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-            <path d="M1 5.25h24M1 13h24M1 20.75h24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          {/* Flag-style menu icon (Dec 13 2026, Jack's "Controlboard" reference):
+              a solid canton with two short stripes beside it and two full
+              stripes under it. Reads as the American flag; still the menu. */}
+          <svg width="31" height="20" viewBox="0 0 31 20" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="0" width="9" height="9" />
+            <rect x="11" y="0" width="20" height="3" />
+            <rect x="11" y="6" width="20" height="3" />
+            <rect x="0" y="11.5" width="31" height="3" />
+            <rect x="0" y="17" width="31" height="3" />
           </svg>
         </button>
       </header>
