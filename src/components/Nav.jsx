@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useApply } from './ui/ApplyModal'
 import { BrandMark } from './ui/BrandMark'
+import { DiscMenu } from './ui/DiscMenu'
 
 /**
  * Header and menu, modelled on cyphercapital.com (Jack's pick, Oct 23 2026).
@@ -25,14 +26,6 @@ const PRIMARY = [
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ]
-const SECONDARY = [
-  { label: 'Paid Ads', href: '/services/paid-ads/' },
-  { label: 'Meta Ads', href: '/services/meta-ads/' },
-  { label: 'Creative Strategy', href: '/services/creative-strategy/' },
-  { label: 'Funnels', href: '/services/funnels/' },
-  { label: 'Email & SMS', href: '/services/email-sms/' },
-  { label: 'Landing Pages', href: '/services/landing-pages/' },
-]
 
 /* Drawn arrow. The ↗ character it replaces is rendered as an emoji on
    iPhones, which read as decoration rather than "this goes somewhere". */
@@ -52,6 +45,7 @@ export function Nav() {
   const [tone, setTone] = useState('on-dark')
   const { openApply } = useApply()
   const menuBtn = useRef(null)
+  const disc = useRef(null)
   // Bare type has nothing behind it, so once the page moves the words would
   // sit on top of content. Past the top, a soft fade in the page's own colour
   // sits behind them. The bar never hides: Jack wants it on screen the moment
@@ -135,20 +129,6 @@ export function Nav() {
     }
   }, [])
 
-  // Freeze the page behind the open menu, close it on Escape.
-  useEffect(() => {
-    if (!open) return
-    window.__lenis && window.__lenis.stop()
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.__lenis && window.__lenis.start()
-      window.removeEventListener('keydown', onKey)
-      menuBtn.current && menuBtn.current.focus({ preventScroll: true })
-    }
-  }, [open])
-
-  const apply = () => { setOpen(false); openApply() }
   // The logo skips the intro: on the homepage it jumps to the finished hero,
   // elsewhere /#hero opens the homepage already there (HeroSection, Preloader).
   const toHero = (e) => {
@@ -188,63 +168,27 @@ export function Nav() {
         .hdr .hdr-apply { display:inline-flex; align-items:center; gap:.35rem; }
         .hdr-apply .mnu-arrow { width:13px; height:13px; transition:transform .3s cubic-bezier(.22,1,.36,1); }
         .hdr .hdr-apply:hover .mnu-arrow { transform:translate(2px,-2px); }
-        .hdr-menu { display:none; }
+        /* Phones: a thin three-line icon opens the disc menu (DiscMenu.jsx). */
+        .hdr .hdr-menu { display:none; place-items:center; width:26px; height:26px; padding:0; position:relative;
+                         -webkit-tap-highlight-color:transparent; }
+        .hdr-menu::before { content:''; position:absolute; inset:-9px; }
+        .hdr-menu svg { display:block; }
+        .hdr-menu.is-hidden { visibility:hidden; }
         .hdr a:focus-visible, .hdr button:focus-visible { outline:1px solid currentColor; outline-offset:4px; }
         /* The flying preloader mark lands here, so the real one waits for it. */
         html.bw-preloading .hdr-mark, html.bw-preloading .hdr-links,
         html.bw-preloading .hdr-menu, html.bw-preloading .hdr-apply { opacity:0; }
         .hdr-links, .hdr-menu, .hdr-apply { transition:opacity .5s ease .15s; }
 
-        .mnu-scrim { position:fixed; inset:0; z-index:110; background:rgba(0,0,0,.18);
-                     opacity:0; pointer-events:none; transition:opacity .5s cubic-bezier(.3,0,0,1); }
-        .mnu-scrim.is-open { opacity:1; pointer-events:auto; }
-        .mnu { position:fixed; top:0; left:50%; z-index:120; width:min(42.5vw, 640px); min-width:420px;
-               max-height:100svh; overflow-y:auto; background:#fafafa; color:#181818;
-               transform:translate(-50%, -101%); transition:transform .5s cubic-bezier(.3,0,0,1);
-               padding:0 1rem 1.5rem; font-family:'Space Grotesk',sans-serif; font-weight:500; letter-spacing:-.02em; }
-        .mnu.is-open { transform:translate(-50%, 0); }
-        .mnu-close { display:block; margin:0 auto; height:clamp(64px,6.2vw,88px); background:none; border:0;
-                     font:inherit; font-size:1rem; color:inherit; cursor:pointer; }
-        .mnu ul { list-style:none; margin:0; padding:0; }
-        .mnu-primary { border-top:1px solid rgba(24,24,24,.12); }
-        .mnu-primary li { border-bottom:1px solid rgba(24,24,24,.12); }
-        .mnu-primary a { display:block; padding:.7rem 0; font-size:clamp(1.6rem,2.3vw,2rem); line-height:1.1;
-                         color:inherit; text-decoration:none; transition:opacity .25s ease; }
-        .mnu .mnu-secondary { margin:clamp(2.5rem,7vh,4.5rem) 0 clamp(2.5rem,7vh,4.5rem); }
-        .mnu-secondary a { display:inline-block; padding:.28rem 0; font-size:1rem; color:inherit; text-decoration:none; }
-        .mnu-primary a:hover, .mnu-secondary a:hover { opacity:.55; }
-        /* Apply is the one action that matters in this panel, so it is a
-           solid button rather than another text row. */
-        .mnu-apply { display:flex; align-items:center; justify-content:center; gap:.6rem; width:100%;
-                     padding:1.05rem 1.25rem; border:0; border-radius:999px; background:#141414; color:#fff;
-                     font:inherit; font-size:.82rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
-                     cursor:pointer; transition:background .25s ease; }
-        .mnu-apply:hover { background:#000; }
-        .mnu-apply .mnu-arrow { transition:transform .3s cubic-bezier(.22,1,.36,1); }
-        .mnu-apply:hover .mnu-arrow { transform:translateX(3px); }
-        .mnu-apply:focus-visible { outline:2px solid #141414; outline-offset:3px; }
-        .mnu-cta .mnu-row { margin-top:1rem; border-top:1px solid rgba(24,24,24,.12); }
-        .mnu-row { display:flex; justify-content:space-between; align-items:center; width:100%;
-                   padding:.75rem 0; border:0; border-bottom:1px solid rgba(24,24,24,.12); background:none;
-                   font:inherit; color:inherit; text-align:left; text-decoration:none; cursor:pointer; }
-        .mnu-row small { display:block; font-size:.75rem; color:rgba(24,24,24,.5); margin-top:.15rem; }
-        .mnu-row:hover span:first-child { opacity:.6; }
-        .mnu a:focus-visible, .mnu button:focus-visible { outline:1px solid #181818; outline-offset:3px; }
-        /* Items rise in one after another as the panel lands. */
-        .mnu-item { opacity:0; transform:translateY(10px); transition:opacity .4s ease, transform .5s cubic-bezier(.3,0,0,1); }
-        .mnu.is-open .mnu-item { opacity:1; transform:none; }
 
         /* Tablets and phones: links and pill fold into the MENU panel. */
         @media (max-width:899px) {
           .hdr { grid-template-columns:1fr auto; }
           .hdr-nav, .hdr .hdr-apply { display:none; }
-          .hdr-menu { display:inline-block; }
-        }
-        @media (max-width:767px) {
-          .mnu { width:100vw; min-width:0; }
+          .hdr .hdr-menu { display:grid; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .mnu, .mnu-item, .mnu-scrim, .hdr { transition:none; }
+          .hdr { transition:none; }
         }
       `}</style>
 
@@ -260,39 +204,16 @@ export function Nav() {
         <button type="button" className="hdr-apply" onClick={openApply}>
           Apply now <Arrow diagonal />
         </button>
-        <button ref={menuBtn} type="button" className="hdr-menu" aria-expanded={open} aria-controls="site-menu"
-                onClick={() => setOpen(true)}>
-          Menu
+        <button ref={menuBtn} type="button" className={`hdr-menu${open ? ' is-hidden' : ''}`} aria-label="Open menu"
+                aria-haspopup="dialog" aria-expanded={open} aria-controls="site-menu"
+                onClick={() => disc.current && disc.current.show()}>
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <path d="M1 5.25h24M1 13h24M1 20.75h24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
         </button>
       </header>
 
-      <div className={`mnu-scrim${open ? ' is-open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
-      <nav id="site-menu" className={`mnu${open ? ' is-open' : ''}`} aria-label="Site" inert={!open}>
-        <button type="button" className="mnu-close" onClick={() => setOpen(false)}>Close</button>
-        <ul className="mnu-primary">
-          {PRIMARY.map((l, i) => (
-            <li key={l.href} className="mnu-item" style={{ transitionDelay: open ? `${120 + i * 45}ms` : '0ms' }}>
-              <a href={l.href}>{l.label}</a>
-            </li>
-          ))}
-        </ul>
-        <ul className="mnu-secondary">
-          {SECONDARY.map((l, i) => (
-            <li key={l.href} className="mnu-item" style={{ transitionDelay: open ? `${340 + i * 30}ms` : '0ms' }}>
-              <a href={l.href}>{l.label}</a>
-            </li>
-          ))}
-        </ul>
-        <div className="mnu-cta mnu-item" style={{ transitionDelay: open ? '520ms' : '0ms' }}>
-          <button type="button" className="mnu-apply" onClick={apply}>
-            Apply to work with us <Arrow />
-          </button>
-          <a className="mnu-row" href="https://www.instagram.com/blackwatermrkting/" target="_blank" rel="noopener noreferrer">
-            <span>@blackwatermrkting<small>Follow along on Instagram</small></span>
-            <Arrow diagonal />
-          </a>
-        </div>
-      </nav>
+      <DiscMenu ref={disc} onApply={openApply} onOpenChange={setOpen} returnFocus={menuBtn} />
     </>
   )
 }
