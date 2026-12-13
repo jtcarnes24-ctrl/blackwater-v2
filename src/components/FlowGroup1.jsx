@@ -1,8 +1,28 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import FlowArt, { FlowSection } from './ui/FlowArt'
 import { easeOut, viewport } from '../lib/animations'
 import { StaggeredText } from './ui/StaggeredText'
-import ScrollStack, { ScrollStackItem } from './ui/ScrollStack/ScrollStack'
+import { WarpCarousel, WARP_CAROUSEL_CARDS } from './ui/WarpCarousel'
+
+/* Dec 13 2026: Jack asked for this section to be the Warp Carousel "just like
+   this, same colors and everything". Dec 13 2026 later: Jack switched the
+   section to black ("change nothing else"), text flipped to white to stay readable.
+   Originally the reference's light #f0f0f0 stage and
+   its four mesh-gradient cards, kept exactly. Only the words on the cards are
+   ours, taken from the pillars below and claims already on the site. */
+const [BLUE, PURPLE, ORANGE, PINK] = WARP_CAROUSEL_CARDS
+/* Dec 13 2026: the Method section (four stacked cards) was folded into these
+   cards at Jack's request and then removed. Each card carries one pillar's
+   title, in the same 01-04 order, and the pillar's full text shows in the
+   caption under the carousel while that card is in front. Each colour keeps
+   its own drawn detail (slider, A/B cross, ring, wave). */
+const CARDS = [
+  { ...ORANGE, title: 'One tested\nplaybook', value: '35', unit: '+', footer: "Brands we've worked with" },
+  { ...BLUE, title: 'Ads for people\nready to buy', value: '4.2', unit: 'x', footer: 'Average ROAS', labels: ['1x', '5x'], pct: 0.82 },
+  { ...PURPLE, title: 'Creators film\nyour ads', value: '500', unit: '+', footer: 'Creatives scaled', labels: ['Tested weekly', 'A', 'B'] },
+  { ...PINK, title: 'New ads\nevery week', value: '2', unit: 'x', footer: 'Reports sent each week' },
+]
 
 const pillars = [
   { num: '01', title: 'One Tested Playbook', desc: 'We studied what the best brands do and kept only what works. Every account runs on the same proven steps, so good results can be repeated, not lucky.' },
@@ -14,14 +34,36 @@ const pillars = [
 ]
 
 export function FlowGroup1() {
+  const [front, setFront] = useState(0)
   return (
     <FlowArt aria-label="About and Method">
       {/* About */}
       <FlowSection
         id="about"
         aria-label="About us"
-        style={{ background: '#080808', color: '#ffffff' }}
+        style={{ background: '#000', color: '#fff', paddingBottom: 'clamp(3rem, 7vw, 6rem)' }}
       >
+        <style>{`
+          /* Full bleed: cancels the section's side padding. */
+          .wc-bleed { margin: 0 calc(-1 * clamp(1.5rem,8vw,7rem)); overflow: hidden; }
+          /* Width locked to the reference's 720:440 stage so the lens flare
+             stays at the card edges instead of smearing across a wide screen. */
+          .wc-stage { --h: clamp(420px, 62vh, 640px); height: var(--h); width: min(100%, calc(var(--h) * 1.636)); margin: 0 auto; }
+          /* Phones: the stage is drawn wider than the screen so the front card
+             is big enough to read; the side flares run off the edges. */
+          @media (max-width: 767px) {
+            .wc-stage { width: 170%; margin-left: -35%; height: 400px; }
+          }
+          #about .emph { color: #fff; }
+          .wc-cap { display: grid; max-width: 820px; margin: clamp(.5rem, 2vw, 1.5rem) auto 0; text-align: center; }
+          .wc-cap > div { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+          .wc-cap > div.is-on { opacity: 1; transform: none; pointer-events: auto; }
+          .wc-cap-num { margin: 0 0 .9rem; font: 500 .66rem/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .2em; color: #fff; }
+          .wc-cap-num span { color: rgba(255,255,255,.4); }
+          .wc-cap-title { margin: 0 0 .8rem; font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: #fff; }
+          .wc-cap-desc { margin: 0 auto; max-width: 56ch; font-size: clamp(.92rem, 1.2vw, 1.05rem); line-height: 1.6; color: rgba(255,255,255,.62); }
+          @media (prefers-reduced-motion: reduce) { .wc-cap > div { transition: none; transform: none; } }
+        `}</style>
         {/* A real box, not display:contents. useScroll measures the target's
             rect, and an element with no box always reports zero, which left
             the reveal frozen. This reproduces the flow container's own column
@@ -46,10 +88,28 @@ export function FlowGroup1() {
                 emph={line.emph}
                 style={{
                   fontSize: 'clamp(2.5rem, 6.5vw, 7rem)', fontWeight: 700,
-                  letterSpacing: '-0.03em', lineHeight: 0.92, color: '#ffffff',
+                  letterSpacing: '-0.03em', lineHeight: 0.92, color: '#fff',
                   textTransform: 'uppercase', margin: 0,
                 }}
               />
+            ))}
+          </div>
+
+          <div className="wc-bleed">
+            <div className="wc-stage">
+              <WarpCarousel cards={CARDS} background="#000" step={1} onIndexChange={setFront} ariaLabel="What we do, in numbers" style={{ aspectRatio: 'auto', minHeight: 0 }} />
+            </div>
+          </div>
+
+          {/* The Method, one pillar at a time, following the front card. All
+              four stay in the page; only the front one is shown. */}
+          <div className="wc-cap">
+            {pillars.map((p, i) => (
+              <div key={p.num} className={i === front ? 'is-on' : undefined} aria-hidden={i !== front}>
+                <p className="wc-cap-num">{p.num} <span>/ 04</span></p>
+                <h3 className="wc-cap-title">{p.title}</h3>
+                <p className="wc-cap-desc">{p.desc}</p>
+              </div>
             ))}
           </div>
 
@@ -67,40 +127,6 @@ export function FlowGroup1() {
         </div>
       </FlowSection>
 
-      {/* Method. Pulled out of the 2x2 grid and the GSAP logo zoom on
-          Aug 27 2026: it is a stack of cards that pin and compress as you
-          scroll. Black ground, white cards. */}
-      <FlowSection
-        id="method"
-        aria-label="The Method"
-        style={{ background: '#080808', color: '#ffffff', padding: 0 }}
-      >
-        <div style={{ padding: 'clamp(4rem, 9vw, 7rem) 0 0' }}>
-
-          <ScrollStack
-            useWindowScroll
-            itemDistance={90}
-            itemStackDistance={26}
-            stackPosition="22%"
-            scaleEndPosition="12%"
-            baseScale={0.88}
-            itemScale={0.025}
-            /* Blur off. An animated filter: blur() on four full-width white
-               cards is recomposited every frame while scrolling, which is a
-               real cost for a very subtle depth cue. Set it back to ~0.6 if
-               the stack ever feels too flat. */
-            blurAmount={0}
-          >
-            {pillars.map((p) => (
-              <ScrollStackItem key={p.num} itemClassName="scroll-stack-card--light">
-                <p className="ss-num">{p.num}</p>
-                <h3 className="ss-title">{p.title}</h3>
-                <p className="ss-desc">{p.desc}</p>
-              </ScrollStackItem>
-            ))}
-          </ScrollStack>
-        </div>
-      </FlowSection>
     </FlowArt>
   )
 }

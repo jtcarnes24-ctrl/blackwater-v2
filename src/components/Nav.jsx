@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { FlagIcon, FLAG_ICON_CSS } from './ui/FlagIcon'
 import { useApply } from './ui/ApplyModal'
 import { BrandMark } from './ui/BrandMark'
 import { DiscMenu } from './ui/DiscMenu'
@@ -19,13 +20,6 @@ import { DiscMenu } from './ui/DiscMenu'
  * it: white over the dark hero, near-black over the white sections.
  */
 
-const PRIMARY = [
-  { label: 'The Method', href: '/the-method/' },
-  { label: 'Services', href: '/services/' },
-  { label: 'Results', href: '/results/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
-]
 
 /* Drawn arrow. The ↗ character it replaces is rendered as an emoji on
    iPhones, which read as decoration rather than "this goes somewhere". */
@@ -147,7 +141,7 @@ export function Nav() {
            and a plain "Menu"; the links fold into the panel below. */
         .hdr { position:fixed; top:0; left:0; right:0; z-index:100; pointer-events:none;
                height:clamp(64px,6vw,84px); padding:0 clamp(1.25rem,3.4vw,3rem);
-               display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+               display:grid; grid-template-columns:1fr auto; align-items:center;
                font-family:'Inter',system-ui,sans-serif; font-size:.8rem; font-weight:400; letter-spacing:-.005em;
                color:#fff; transition:color .35s ease; }
         .hdr[data-tone='on-light'] { color:#141414; }
@@ -164,15 +158,18 @@ export function Nav() {
         .hdr-links { display:flex; gap:clamp(2rem,4.4vw,4.5rem); list-style:none; margin:0; padding:0; }
         .hdr-links a, .hdr .hdr-apply, .hdr-menu { display:inline-block; padding:.5rem 0; transition:opacity .2s ease; }
         .hdr-links a:hover, .hdr .hdr-apply:hover, .hdr-menu:hover { opacity:.6; }
-        .hdr .hdr-apply, .hdr-menu { justify-self:end; }
+        .hdr-end { justify-self:end; display:flex; align-items:center; gap:clamp(1.4rem, 2.4vw, 2.2rem); }
         .hdr .hdr-apply { display:inline-flex; align-items:center; gap:.35rem; }
         .hdr-apply .mnu-arrow { width:13px; height:13px; transition:transform .3s cubic-bezier(.22,1,.36,1); }
         .hdr .hdr-apply:hover .mnu-arrow { transform:translate(2px,-2px); }
-        /* Phones: a thin three-line icon opens the disc menu (DiscMenu.jsx). */
-        .hdr .hdr-menu { display:none; place-items:center; width:31px; height:26px; padding:0; position:relative;
+        /* The flag icon opens the disc menu (DiscMenu.jsx), on every screen
+           size since Dec 13 2026. Jack removed the centred page links the
+           same day ("that's what the flag is for"); they live in the menu. */
+        .hdr .hdr-menu { display:grid; place-items:center; width:31px; height:26px; padding:0; position:relative;
                          -webkit-tap-highlight-color:transparent; }
         .hdr-menu::before { content:''; position:absolute; inset:-9px; }
         .hdr-menu svg { display:block; }
+        ${FLAG_ICON_CSS}
         .hdr-menu.is-hidden { visibility:hidden; }
         .hdr a:focus-visible, .hdr button:focus-visible { outline:1px solid currentColor; outline-offset:4px; }
         /* The flying preloader mark lands here, so the real one waits for it. */
@@ -183,9 +180,7 @@ export function Nav() {
 
         /* Tablets and phones: links and pill fold into the MENU panel. */
         @media (max-width:899px) {
-          .hdr { grid-template-columns:1fr auto; }
-          .hdr-nav, .hdr .hdr-apply { display:none; }
-          .hdr .hdr-menu { display:grid; }
+          .hdr .hdr-apply { display:none; }
         }
         @media (prefers-reduced-motion: reduce) {
           .hdr { transition:none; }
@@ -196,28 +191,16 @@ export function Nav() {
         <a href="/#hero" className="hdr-brand" aria-label="BlackWater Marketing, home" onClick={toHero}>
           <BrandMark className="hdr-mark" />
         </a>
-        <nav className="hdr-nav" aria-label="Main">
-          <ul className="hdr-links">
-            {PRIMARY.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
-          </ul>
-        </nav>
+        <div className="hdr-end">
         <button type="button" className="hdr-apply" onClick={openApply}>
           Apply now <Arrow diagonal />
         </button>
         <button ref={menuBtn} type="button" className={`hdr-menu${open ? ' is-hidden' : ''}`} aria-label="Open menu"
                 aria-haspopup="dialog" aria-expanded={open} aria-controls="site-menu"
                 onClick={() => disc.current && disc.current.show()}>
-          {/* Flag-style menu icon (Dec 13 2026, Jack's "Controlboard" reference):
-              a solid canton with two short stripes beside it and two full
-              stripes under it. Reads as the American flag; still the menu. */}
-          <svg width="31" height="20" viewBox="0 0 31 20" fill="currentColor" aria-hidden="true">
-            <rect x="0" y="0" width="9" height="9" />
-            <rect x="11" y="0" width="20" height="3" />
-            <rect x="11" y="6" width="20" height="3" />
-            <rect x="0" y="11.5" width="31" height="3" />
-            <rect x="0" y="17" width="31" height="3" />
-          </svg>
+          <FlagIcon />
         </button>
+        </div>
       </header>
 
       <DiscMenu ref={disc} onApply={openApply} onOpenChange={setOpen} returnFocus={menuBtn} />

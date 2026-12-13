@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import { FlagIcon, FLAG_ICON_CSS } from './FlagIcon'
 
 /**
  * Phone menu: a disc that turns (Jack's pick, Dec 13 2026, after the
@@ -134,6 +135,15 @@ export const DiscMenu = forwardRef(function DiscMenu({ onApply, onOpenChange, re
       const base = Math.round(target / count) * count
       position = target = base + here
       select(target)
+      // The close button takes the menu button's exact spot, so the flag
+      // there appears to morph into the X in place.
+      const rf = props.current.returnFocus && props.current.returnFocus.current
+      if (rf) {
+        const r = rf.getBoundingClientRect()
+        closeBtn.style.left = `${r.left}px`
+        closeBtn.style.top = `${r.top}px`
+        closeBtn.style.right = 'auto'
+      }
       dialog.showModal()
       // Focus starts on the close button, as in the reference.
       closeBtn.focus({ preventScroll: true })
@@ -332,10 +342,11 @@ export const DiscMenu = forwardRef(function DiscMenu({ onApply, onOpenChange, re
         .dm-title { font-size:18px; font-weight:400; line-height:1.05; letter-spacing:0; transition:color 250ms; }
         .dm-thumb { flex:none; width:47px; height:47px; overflow:hidden; border-radius:50%; background:rgba(255,255,255,.5); }
         .dm-thumb img { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
-        .dm-close { position:absolute; top:20px; right:20px; display:grid; place-items:center; width:26px; height:26px;
+        .dm-close { position:absolute; top:20px; right:20px; display:grid; place-items:center; width:31px; height:26px;
                     padding:0; border:0; border-radius:50%; background:transparent; color:#fff; cursor:pointer;
                     -webkit-tap-highlight-color:transparent; }
         .dm-close::before { content:''; position:absolute; inset:-9px; }
+        ${FLAG_ICON_CSS}
         @media (max-width:809.98px) {
           .dm-close { right:16px; }
           .dm-num { flex-basis:54px; }
@@ -362,9 +373,7 @@ export const DiscMenu = forwardRef(function DiscMenu({ onApply, onOpenChange, re
         </div>
       </nav>
       <button type="button" className="dm-close" aria-label="Close menu">
-        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-          <path d="m4.75 4.75 16.5 16.5m0-16.5L4.75 21.25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
+        <FlagIcon />
       </button>
     </dialog>
   )
