@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import FlowArt, { FlowSection } from './ui/FlowArt'
-import { easeOut, viewport } from '../lib/animations'
 import { StaggeredText } from './ui/StaggeredText'
 import { WarpCarousel, WARP_CAROUSEL_CARDS } from './ui/WarpCarousel'
 
@@ -112,18 +110,6 @@ export function FlowGroup1() {
               </div>
             ))}
           </div>
-
-          {/* Lands after the heading has finished assembling. */}
-          <motion.p
-            initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: easeOut, delay: 0.95 }} viewport={viewport}
-            style={{
-              fontSize: 'clamp(1rem, 1.8vw, 1.3rem)', color: 'rgba(255,255,255,0.68)',
-              lineHeight: 1.7, maxWidth: '55ch',
-            }}
-          >
-            BlackWater Marketing is a growth partner for e-commerce brands. Most agencies run one thing, like your ads, and leave the rest to you. We handle all of it: the ads, the videos in them, the pages they send people to, and the emails after. One team owns the results, instead of six companies blaming each other.
-          </motion.p>
         </div>
       </FlowSection>
 
