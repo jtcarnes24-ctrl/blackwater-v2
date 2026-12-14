@@ -17,15 +17,19 @@ import { FlagIcon, FLAG_ICON_CSS } from './FlagIcon'
  * on. Apply opens the application form instead of a page.
  */
 
+/* Each row's preview is one of the site's orbs (Dec 14 2026; were page
+   screenshots). Rows show the light still frame; only the row turned to the
+   middle swaps to the animated loop, so the menu never decodes eight
+   animations at once. */
 const DISC_ITEMS = [
-  { label: 'Home', href: '/', img: '/menu/home.webp' },
-  { label: 'The Method', href: '/the-method/', img: '/menu/method.webp' },
-  { label: 'Services', href: '/services/', img: '/menu/services.webp' },
-  { label: 'Meta Ads', href: '/services/meta-ads/', img: '/menu/meta-ads.webp' },
-  { label: 'Results', href: '/results/', img: '/menu/results.webp' },
-  { label: 'About', href: '/about/', img: '/menu/about.webp' },
-  { label: 'Contact', href: '/contact/', img: '/menu/contact.webp' },
-  { label: 'Apply', apply: true, img: '/menu/apply.webp' },
+  { label: 'Home', href: '/', orb: 'chrome' },
+  { label: 'The Method', href: '/the-method/', orb: 'ribbon' },
+  { label: 'Services', href: '/services/', orb: 'prism' },
+  { label: 'Meta Ads', href: '/services/meta-ads/', orb: 'iridescent' },
+  { label: 'Results', href: '/results/', orb: 'gold' },
+  { label: 'About', href: '/about/', orb: 'rock' },
+  { label: 'Contact', href: '/contact/', orb: 'pearl' },
+  { label: 'Apply', apply: true, orb: 'gold' },
 ]
 
 const STEP = 16            // degrees between rows
@@ -340,8 +344,12 @@ export const DiscMenu = forwardRef(function DiscMenu({ onApply, onOpenChange, re
         .dm-option[aria-current] .dm-num, .dm-option:focus-visible .dm-title { color:var(--dm-accent); }
         @media (hover:hover) { .dm-option:hover .dm-title { color:var(--dm-accent); } }
         .dm-title { font-size:18px; font-weight:400; line-height:1.05; letter-spacing:0; transition:color 250ms; }
-        .dm-thumb { flex:none; width:47px; height:47px; overflow:hidden; border-radius:50%; background:rgba(255,255,255,.5); }
-        .dm-thumb img { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+        .dm-thumb { position:relative; flex:none; width:47px; height:47px; }
+        .dm-thumb img { display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+        .dm-thumb::after { content:''; position:absolute; inset:0; background:var(--orb-live) center/contain no-repeat; opacity:0; }
+        .dm-option[aria-current] .dm-thumb::after { opacity:1; }
+        .dm-option[aria-current] .dm-thumb img { opacity:0; }
+        @media (prefers-reduced-motion: reduce) { .dm-thumb::after { display:none; } .dm-option[aria-current] .dm-thumb img { opacity:1; } }
         .dm-close { position:absolute; top:20px; right:20px; display:grid; place-items:center; width:31px; height:26px;
                     padding:0; border:0; border-radius:50%; background:transparent; color:#fff; cursor:pointer;
                     -webkit-tap-highlight-color:transparent; }
@@ -365,7 +373,7 @@ export const DiscMenu = forwardRef(function DiscMenu({ onApply, onOpenChange, re
                 <button type="button" className="dm-option" aria-label={it.apply ? 'Apply to work with us' : it.label}>
                   <span className="dm-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <span className="dm-title">{it.label}</span>
-                  <span className="dm-thumb"><img src={it.img} alt="" draggable="false" width="47" height="47" decoding="async" /></span>
+                  <span className="dm-thumb" style={{ '--orb-live': `url(/orbs/${it.orb}.webp)` }}><img src={`/orbs/${it.orb}-still.webp`} alt="" draggable="false" width="47" height="47" decoding="async" /></span>
                 </button>
               </li>
             ))}

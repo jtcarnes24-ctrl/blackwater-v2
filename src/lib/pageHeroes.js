@@ -11,6 +11,8 @@
  * only) by scratchpad grade2.py. `foot` is where the word's baseline sits, as a
  * fraction of photo height; `maxRight` keeps long words left of a tall peak.
  *
+ * `name` (Dec 14 2026) is the one big word the hero shows: the page's own name.
+ *
  * `orb` is the service's orb from the Services grid (public/orbs, still frame),
  * shown beside the social icons. Pages with no orb of their own in the grid
  * (Meta, TikTok, Testing, Tracking) use the Paid Ads orb, their category.
@@ -28,7 +30,7 @@ const KICKER = 'BlackWater Marketing'
 export const PAGE_HEROES = {
   method: {
     ...mtn,
-    title: 'The Method: how we grow brands',
+    title: 'The Method: how we grow brands', name: 'Method',
     word: 'Method', script: 'one system', kicker: KICKER,
     meta: ['The Method', 'How we grow brands'],
     points: ['Tested playbook', 'Buying data', 'Creator ads', 'Weekly tests'],
@@ -42,7 +44,7 @@ export const PAGE_HEROES = {
 
   about: {
     ...lake,
-    title: 'About BlackWater Marketing',
+    title: 'About BlackWater Marketing', name: 'About',
     word: 'About', kicker: KICKER,
     meta: ['About us', 'Judged on results'],
     points: ['Results first', 'Clear numbers', 'No handoffs', 'One team'],
@@ -57,7 +59,7 @@ export const PAGE_HEROES = {
   services: {
     image: { bg: '/hero/pages/services-bg.webp', fg: '/hero/pages/services-fg.webp', w: 2400, h: 1613, foot: 0.47, footMobile: 0.419, maxRight: 0.84 },
     dots: [{ x: 0.2, y: 0.557, toCard: true }],
-    title: 'Our marketing services',
+    title: 'Our marketing services', name: 'Services',
     word: 'Services', script: 'one team', kicker: KICKER,
     meta: ['Services', 'Start to finish'],
     points: ['Ads', 'Creative', 'Pages', 'Email and SMS'],
@@ -72,7 +74,7 @@ export const PAGE_HEROES = {
   results: {
     image: { bg: '/hero/pages/results-bg.webp', fg: '/hero/pages/results-fg.webp', w: 2400, h: 1613, foot: 0.35, footMobile: 0.28 },
     dots: [{ x: 0.2, y: 0.519, toCard: true }],
-    title: 'Client results',
+    title: 'Client results', name: 'Results',
     word: 'Results', script: 'that speak', kicker: KICKER,
     meta: ['Results', 'Real client accounts'],
     points: ['Real accounts', 'Real numbers', 'E-commerce', 'Run by us'],
@@ -87,7 +89,7 @@ export const PAGE_HEROES = {
   contact: {
     image: { bg: '/hero/pages/contact-bg.webp', fg: '/hero/pages/contact-fg.webp', w: 2400, h: 1815, foot: 0.54, footMobile: 0.56 },
     dots: [{ x: 0.2, y: 0.67, toCard: true }],
-    title: 'Tell us about your brand',
+    title: 'Tell us about your brand', name: 'Contact',
     word: 'Contact', script: "let's talk", kicker: KICKER,
     meta: ['Contact', 'Apply below'],
     points: ['Short application', 'Honest fit check', 'First steps'],
@@ -103,7 +105,7 @@ export const PAGE_HEROES = {
     orb: 'iridescent',
     image: { bg: '/hero/pages/meta-ads-bg.webp', fg: '/hero/pages/meta-ads-fg.webp', w: 2400, h: 1613, foot: 0.48, footMobile: 0.47 },
     dots: [{ x: 0.2, y: 0.551, toCard: true }],
-    title: 'Meta ads for online brands',
+    title: 'Meta ads for online brands', name: 'Meta Ads',
     word: 'Meta', script: 'ads', kicker: KICKER,
     meta: ['Meta Ads Management', 'Facebook and Instagram'],
     points: ['Clean structure', 'Creative tests', 'Steady scaling', 'Weekly reports'],
@@ -119,7 +121,7 @@ export const PAGE_HEROES = {
     orb: 'iridescent',
     image: { bg: '/hero/pages/tiktok-ads-bg.webp', fg: '/hero/pages/tiktok-ads-fg.webp', w: 2400, h: 1936, foot: 0.4, footMobile: 0.338, maxRight: 0.8 },
     dots: [{ x: 0.2, y: 0.63, toCard: true }],
-    title: 'TikTok ads made for TikTok',
+    title: 'TikTok ads made for TikTok', name: 'TikTok Ads',
     word: 'TikTok', script: 'ads', kicker: KICKER,
     meta: ['TikTok Ads Management', 'Built for TikTok'],
     points: ['Pixel setup', 'TikTok-native ads', 'Hook testing', 'Honest reports'],
@@ -135,7 +137,7 @@ export const PAGE_HEROES = {
     orb: 'iridescent',
     image: { bg: '/hero/pages/paid-ads-bg.webp', fg: '/hero/pages/paid-ads-fg.webp', w: 2400, h: 1361, foot: 0.5, footMobile: 0.25, maxRight: 0.62 },
     dots: [{ x: 0.2, y: 0.83, toCard: true }],
-    title: 'Paid ads on every platform',
+    title: 'Paid ads on every platform', name: 'Paid Ads',
     word: 'Paid', script: 'ads', kicker: KICKER,
     meta: ['Paid Ads', 'Meta, TikTok, Google'],
     points: ['One plan', 'Tracking first', 'Win rules', 'Small steps'],
@@ -151,7 +153,7 @@ export const PAGE_HEROES = {
     orb: 'pearl',
     image: { bg: '/hero/pages/email-sms-bg.webp', fg: '/hero/pages/email-sms-fg.webp', w: 2400, h: 1613, foot: 0.44, footMobile: 0.442 },
     dots: [{ x: 0.2, y: 0.591, toCard: true }],
-    title: 'Email and SMS that brings them back',
+    title: 'Email and SMS that brings them back', name: 'Email & SMS',
     word: 'Email', script: 'and SMS', kicker: KICKER,
     meta: ['Email & SMS Marketing', 'Bring them back'],
     points: ['Welcome flow', 'Cart recovery', 'Post-purchase', 'Win-back'],
@@ -167,7 +169,7 @@ export const PAGE_HEROES = {
     orb: 'prism',
     image: { bg: '/hero/pages/creative-strategy-bg.webp', fg: '/hero/pages/creative-strategy-fg.webp', w: 2400, h: 1614, foot: 0.48, footMobile: 0.354 },
     dots: [{ x: 0.3, y: 0.56, toCard: true }],
-    title: 'Ad creative that gets watched',
+    title: 'Ad creative that gets watched', name: 'Creative',
     word: 'Creative', script: 'strategy', kicker: KICKER,
     meta: ['Creative Strategy & Production', 'Ads that get watched'],
     points: ['Customer words', 'Hook versions', 'Video and static', 'Build on winners'],
@@ -183,7 +185,7 @@ export const PAGE_HEROES = {
     orb: 'iridescent',
     image: { bg: '/hero/pages/testing-scaling-bg.webp', fg: '/hero/pages/testing-scaling-fg.webp', w: 2400, h: 1603, foot: 0.44, footMobile: 0.414 },
     dots: [{ x: 0.2, y: 0.55, toCard: true }],
-    title: 'Ad testing and scaling that finds winners',
+    title: 'Ad testing and scaling that finds winners', name: 'Testing',
     word: 'Testing', script: 'and scaling', kicker: KICKER,
     meta: ['Ad Testing & Scaling', 'Find the winners'],
     points: ['One change', 'Win rules', 'Cut on schedule', 'Scale slowly'],
@@ -199,7 +201,7 @@ export const PAGE_HEROES = {
     orb: 'iridescent',
     image: { bg: '/hero/pages/tracking-setup-bg.webp', fg: '/hero/pages/tracking-setup-fg.webp', w: 2400, h: 1613, foot: 0.44, footMobile: 0.411 },
     dots: [{ x: 0.2, y: 0.577, toCard: true }],
-    title: 'Tracking setup you can trust',
+    title: 'Tracking setup you can trust', name: 'Tracking',
     word: 'Tracking', script: 'you can trust', kicker: KICKER,
     meta: ['Tracking & Account Setup', 'Checked before spend'],
     points: ['Pixel', 'Conversions API', 'No double counts', 'Partner access'],
@@ -215,7 +217,7 @@ export const PAGE_HEROES = {
     orb: 'ribbon',
     image: { bg: '/hero/pages/funnels-bg.webp', fg: '/hero/pages/funnels-fg.webp', w: 2400, h: 1614, foot: 0.43, footMobile: 0.399, minLeft: 0.4, maxRight: 0.88 },
     dots: [{ x: 0.2, y: 0.395, toCard: true }],
-    title: 'Funnels that turn clicks into customers',
+    title: 'Funnels that turn clicks into customers', name: 'Funnels',
     word: 'Funnels', script: 'after the click', kicker: KICKER,
     meta: ['Funnel Creation & Optimization', 'Clicks into customers'],
     points: ['Find drop-offs', 'Match ad to page', 'Less friction', 'Follow-up'],
@@ -231,7 +233,7 @@ export const PAGE_HEROES = {
     orb: 'rock',
     image: { bg: '/hero/pages/landing-pages-bg.webp', fg: '/hero/pages/landing-pages-fg.webp', w: 2400, h: 1613, foot: 0.66, footMobile: 0.605 },
     dots: [{ x: 0.2, y: 0.73, toCard: true }],
-    title: 'Landing pages that convert',
+    title: 'Landing pages that convert', name: 'Landing Pages',
     word: 'Landing', script: 'pages', kicker: KICKER,
     meta: ['Landing Pages & CRO', 'Pages that convert'],
     points: ['Clear top', 'One action', 'Proof in place', 'Mobile first'],
@@ -247,7 +249,7 @@ export const PAGE_HEROES = {
     orb: 'gold',
     image: { bg: '/hero/pages/crm-cro-bg.webp', fg: '/hero/pages/crm-cro-fg.webp', w: 2400, h: 1513, foot: 0.54, footMobile: 0.542 },
     dots: [{ x: 0.2, y: 0.701, toCard: true }],
-    title: 'Fix your CRM before you scale',
+    title: 'Fix your CRM before you scale', name: 'CRM & CRO',
     word: 'CRO', script: 'and CRM', kicker: KICKER,
     meta: ['CRM & Conversion Optimization', 'Fix it before you scale'],
     points: ['Pipeline stages', 'Fast follow-up', 'Clean data', 'Shorter forms'],
@@ -263,7 +265,7 @@ export const PAGE_HEROES = {
     orb: 'chrome',
     image: { bg: '/hero/pages/b2b-marketing-bg.webp', fg: '/hero/pages/b2b-marketing-fg.webp', w: 2400, h: 1613, foot: 0.54, footMobile: 0.53 },
     dots: [{ x: 0.2, y: 0.572, toCard: true }],
-    title: 'B2B marketing for real buyers',
+    title: 'B2B marketing for real buyers', name: 'B2B',
     word: 'B2B', script: 'marketing', kicker: KICKER,
     meta: ['B2B Marketing', 'For real buyers'],
     points: ['Role targeting', 'Patient offers', 'Lead qualification', 'Full-cycle tracking'],

@@ -6,12 +6,16 @@ import { PageHero } from '../components/pages/PageHero'
 import { PAGE_HEROES } from '../lib/pageHeroes'
 import { AboutTimeline } from '../components/pages/AboutTimeline'
 import { AboutManifesto } from '../components/pages/AboutManifesto'
-import { ResultsSection } from '../components/ResultsSection'
-import { FounderSection } from '../components/FounderSection'
+import { FlowGroup1 } from '../components/FlowGroup1'
+import { ResultsTunnel } from '../components/ResultsTunnel'
+import { FounderName } from '../components/FounderName'
 import { FAQSection } from '../components/FAQSection'
 
 /* Positioning statements only — no performance figures or client claims here.
-   The verified numbers live in ResultsSection, which renders below. */
+   The verified numbers live in ResultsTunnel, which renders below.
+   Dec 14 2026: rebuilt from the homepage's newer sections (carousel with the
+   method captions, results tunnel, JACK / CARNES founder, dark FAQ) so the
+   whole page is black like the homepage. */
 const beats = [
   {
     h: 'Judged on results, not reports.',
@@ -33,14 +37,15 @@ createRoot(document.getElementById('root')).render(
         white page showed through as a hairline under the hero. */}
     <Layout dark>
       <PageHero {...PAGE_HEROES.about} />
+      <FlowGroup1 />
       <AboutTimeline />
       <AboutManifesto
         statement="No fluff and no ego. Just clear numbers you can act on."
         beats={beats}
       />
-      <ResultsSection />
-      <FounderSection />
-      <FAQSection />
+      <ResultsTunnel cta={<a className="rt-all" href="/results/">See all results <span aria-hidden="true">→</span></a>} />
+      <FounderName />
+      <FAQSection dark />
     </Layout>
   </StrictMode>
 )

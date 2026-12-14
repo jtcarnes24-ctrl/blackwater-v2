@@ -6,7 +6,7 @@ import { CommandHero } from '../components/CommandHero'
 import { ResultsTunnel } from '../components/ResultsTunnel'
 import { ServicesSection } from '../components/ServicesSection'
 import { FlowGroup1 } from '../components/FlowGroup1'
-import { FounderLanyard } from '../components/FounderLanyard'
+import { FounderName } from '../components/FounderName'
 import { FAQSection } from '../components/FAQSection'
 
 createRoot(document.getElementById('root')).render(
@@ -16,7 +16,7 @@ createRoot(document.getElementById('root')).render(
       <ResultsTunnel cta={<a className="rt-all" href="/results/">See all results <span aria-hidden="true">→</span></a>} />
       <ServicesSection />
       <FlowGroup1 />
-      <FounderLanyard />
+      <FounderName />
       <FAQSection dark />
     </Layout>
   </StrictMode>
