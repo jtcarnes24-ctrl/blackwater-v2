@@ -29,8 +29,8 @@ const CARDS = PICK.map(([href, area], i) => ({ ...SERVICES.find((s) => s.href ==
 function Orb({ name, size, live, className }) {
   return (
     <picture className={className} aria-hidden="true">
-      <source srcSet={`/orbs/${name}-still.webp`} media="(prefers-reduced-motion: reduce)" />
-      <img src={`/orbs/${name}${live ? '' : '-still'}.webp`} alt="" width={size} height={size} loading="lazy" decoding="async" />
+      <source srcSet={`/orbs/sm/${name}-still.webp`} media="(prefers-reduced-motion: reduce)" />
+      <img src={`/orbs/sm/${name}${live ? '' : '-still'}.webp`} alt="" width={size} height={size} loading="lazy" decoding="async" />
     </picture>
   )
 }

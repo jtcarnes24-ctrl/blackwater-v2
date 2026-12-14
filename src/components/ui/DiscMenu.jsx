@@ -373,7 +373,7 @@ export const DiscMenu = forwardRef(function DiscMenu({ onApply, onOpenChange, re
                 <button type="button" className="dm-option" aria-label={it.apply ? 'Apply to work with us' : it.label}>
                   <span className="dm-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <span className="dm-title">{it.label}</span>
-                  <span className="dm-thumb" style={{ '--orb-live': `url(/orbs/${it.orb}.webp)` }}><img src={`/orbs/${it.orb}-still.webp`} alt="" draggable="false" width="47" height="47" decoding="async" /></span>
+                  <span className="dm-thumb" style={{ '--orb-live': `url(/orbs/sm/${it.orb}.webp)` }}><img src={`/orbs/sm/${it.orb}-still.webp`} alt="" draggable="false" width="47" height="47" decoding="async" /></span>
                 </button>
               </li>
             ))}

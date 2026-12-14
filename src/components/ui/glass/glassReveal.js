@@ -610,7 +610,7 @@ function fitMark(img) {
 
 // Load the mark and build its distance field in a worker. Resolves to the
 // logo the renderer takes, or rejects (the loader then falls back).
-export function prepareGlassLogo(src = '/brand/mark-bold.png') {
+export function prepareGlassLogo(src = '/brand/mark-bold.webp') {
   return new Promise((resolve, reject) => {
     const img = new Image()
     img.onerror = () => reject(new Error('mark failed to load'))

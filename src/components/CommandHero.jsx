@@ -14,7 +14,7 @@ import { useApply } from './ui/ApplyModal'
    Headline (Dec 13 2026, Jack picked #1 from the blackwater-copy options,
    built on the Dec 4 owner pain research: paying for months with no results).
    Subline is the live hero's words, unchanged. The mark is
-   Jack's own artwork (/brand/mark-bold.png), never redrawn. */
+   Jack's own artwork (/brand/mark-bold.webp), never redrawn. */
 
 const CELLS = [
   { n: '01', label: 'Paid Ads', href: '/services/paid-ads/' },
@@ -70,7 +70,7 @@ export function CommandHero() {
         .ch-rise { position:relative; flex:1; min-height:190px; margin-top:clamp(1.4rem, 4vh, 3rem); }
         .ch-rise-in { position:absolute; left:50%; top:0; height:104%; aspect-ratio:1200 / 1114; max-width:86vw; transform:translateX(-50%); }
         .ch-mark { position:absolute; inset:0; background:#fff;
-                   -webkit-mask:url(/brand/mark-bold.png) center / contain no-repeat; mask:url(/brand/mark-bold.png) center / contain no-repeat; }
+                   -webkit-mask:url(/brand/mark-bold.webp) center / contain no-repeat; mask:url(/brand/mark-bold.webp) center / contain no-repeat; }
         /* One pane from its straight top edge down past the services row and
            on below it (the row sits on it, see-through), so there is no seam.
            The section clips it; the tail below fades black back in over it. */

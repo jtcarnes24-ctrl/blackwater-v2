@@ -154,6 +154,7 @@ export function Nav() {
         .hdr a, .hdr button { pointer-events:auto; color:inherit; text-decoration:none; background:none;
                border:0; padding:0; font:inherit; letter-spacing:inherit; cursor:pointer; }
         .hdr-brand { justify-self:start; display:inline-flex; align-items:center; padding:.4rem 0; }
+        .hdr-brand { position:relative; } .hdr-brand::before { content:''; position:absolute; inset:-8px -10px; }
         .hdr-mark { width:30px; }
         .hdr-links { display:flex; gap:clamp(2rem,4.4vw,4.5rem); list-style:none; margin:0; padding:0; }
         .hdr-links a, .hdr .hdr-apply, .hdr-menu { display:inline-block; padding:.5rem 0; transition:opacity .2s ease; }

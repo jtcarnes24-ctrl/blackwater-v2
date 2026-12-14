@@ -43,6 +43,7 @@ export function Footer() {
         .ft-col h3 { font-family:'Space Grotesk',sans-serif; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.5); font-weight:600; margin:0 0 1rem; }
         .ft-col a { display:block; font-family:'Space Grotesk',sans-serif; font-size:.95rem; color:rgba(255,255,255,.82); text-decoration:none; margin-bottom:.6rem; transition:color .2s; }
         .ft-col a:hover { color:#fff; }
+        @media (pointer:coarse) { .ft-col a { padding:.42rem 0; margin-bottom:0; } .ft-base a { display:inline-block; padding:.6rem 0; } }
         .ft-base { max-width:1240px; margin:clamp(2.5rem,5vw,3.5rem) auto 0; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,.12);
                    display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:center;
                    font-family:'Space Grotesk',sans-serif; font-size:.8rem; color:rgba(255,255,255,.55); }

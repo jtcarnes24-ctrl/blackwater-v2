@@ -62,8 +62,8 @@ export function PageHero({ name, word, title, kicker, meta = [], orb }) {
         {orb && (
           <li className="ph-orb" aria-hidden="true">
             <picture>
-              <source srcSet={`/orbs/${orb}-still.webp`} media="(prefers-reduced-motion: reduce)" />
-              <img src={`/orbs/${orb}${live ? '' : '-still'}.webp`} alt="" width="40" height="40" decoding="async" />
+              <source srcSet={`/orbs/sm/${orb}-still.webp`} media="(prefers-reduced-motion: reduce)" />
+              <img src={`/orbs/sm/${orb}${live ? '' : '-still'}.webp`} alt="" width="40" height="40" decoding="async" />
             </picture>
           </li>
         )}
@@ -105,7 +105,8 @@ const CSS = `
 .ph-sub { align-self:flex-end; margin:calc(var(--ph-size) * .16) calc(var(--ph-size) * .02) 0 0 !important; }
 
 .ph-social { position:absolute; left:var(--ph-pad); bottom:clamp(1.5rem,5vh,3rem); display:flex; flex-direction:column; align-items:center; gap:.9rem; }
-.ph-social a { display:grid; place-items:center; width:24px; height:24px; color:rgba(255,255,255,.75); transition:color .2s; }
+.ph-social a { position:relative; display:grid; place-items:center; width:24px; height:24px; color:rgba(255,255,255,.75); transition:color .2s; }
+.ph-social a::before { content:''; position:absolute; inset:-10px; }
 @media (hover:hover) { .ph-social a:hover { color:#fff; } }
 .ph-orb img { display:block; width:40px; height:40px; object-fit:contain; }
 

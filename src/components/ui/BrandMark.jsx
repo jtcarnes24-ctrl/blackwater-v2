@@ -15,8 +15,8 @@ export function BrandMark({ className = '', style }) {
         display: 'block',
         aspectRatio: '1200 / 1114',
         backgroundColor: 'currentColor',
-        WebkitMask: 'url(/brand/mark-bold.png) center / contain no-repeat',
-        mask: 'url(/brand/mark-bold.png) center / contain no-repeat',
+        WebkitMask: 'url(/brand/mark-bold.webp) center / contain no-repeat',
+        mask: 'url(/brand/mark-bold.webp) center / contain no-repeat',
         ...style,
       }}
     />
