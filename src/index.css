@@ -34,8 +34,13 @@ body {
   overflow-x: hidden;
 }
 
+/* Dec 14 2026: every title uses the homepage hero's font (Inter), not Syne.
+   Inter ships 400-600 only; font-synthesis:none stops the browser faking a
+   smeared 700/800, so heavier weights render as clean 600. The .emph italic
+   accent word (Playfair) is unchanged. */
 h1, h2, h3, h4 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-synthesis: none;
 }
 
 /* Editorial serif-italic emphasis (orza-style) — drop on a single word to break

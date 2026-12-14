@@ -840,6 +840,43 @@ export function WarpCarousel({
     props.current = { onIndexChange, controlled, autoplay, gap, stepN, seconds, reduced, realCount }
   })
   const handles = React.useRef({ kick: () => {}, draw: () => {} })
+  // Speed pass Dec 13 2026: nothing heavy (WebGL setup, painting the four
+  // card textures) happens until the carousel is within about a screen of
+  // view, so it never lands on first load or on the hero.
+  const [near, setNear] = React.useState(false)
+  React.useEffect(() => {
+    const el = wrapRef.current
+    if (!el || near) return
+    // ...and then only once scrolling has paused for a moment and the
+    // browser is idle, so the setup never lands on a moving page.
+    let lastScroll = 0
+    let timer = 0
+    let idleId = 0
+    const onScroll = () => { lastScroll = performance.now() }
+    const whenStill = () => {
+      const wait = 200 - (performance.now() - lastScroll)
+      if (wait > 0) { timer = setTimeout(whenStill, wait); return }
+      const go = () => {
+        if (performance.now() - lastScroll < 200) whenStill()
+        else setNear(true)
+      }
+      if (window.requestIdleCallback) idleId = window.requestIdleCallback(go, { timeout: 1200 })
+      else timer = setTimeout(go, 1)
+    }
+    const io = new IntersectionObserver((ents) => {
+      if (!ents.some((e) => e.isIntersecting)) return
+      io.disconnect()
+      whenStill()
+    }, { rootMargin: '150% 0px' })
+    io.observe(el)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      io.disconnect()
+      clearTimeout(timer)
+      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [near])
 
   const lastIndex = React.useRef(current)
   const request = React.useCallback((next) => {
@@ -879,7 +916,7 @@ export function WarpCarousel({
   React.useEffect(() => {
     const wrap = wrapRef.current
     const canvas = canvasRef.current
-    if (!wrap || !canvas) return
+    if (!wrap || !canvas || !near) return
     let gls = createGL(canvas)
     let ctx2d = null
     if (!gls) ctx2d = canvas.getContext('2d')
@@ -908,7 +945,10 @@ export function WarpCarousel({
     let unit = 1
     const resize = () => {
       const r = wrap.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // Phones draw the lens shader at 1.5x instead of 2-3x: a third to half
+      // the pixels, no visible softness on a moving, blurred-edge effect.
+      const small = window.matchMedia('(pointer: coarse), (max-width: 767px)').matches
+      const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2)
       W = Math.max(2, Math.round(r.width * dpr))
       H = Math.max(2, Math.round(r.height * dpr))
       if (canvas.width !== W) canvas.width = W
@@ -1094,8 +1134,15 @@ export function WarpCarousel({
     canvas.addEventListener('webglcontextrestored', onRestored)
 
     const fonts = document.fonts
+    // 'loadingdone' fires for every font the page loads, anywhere. Repaint
+    // the card textures only when the cards' own font has just arrived, not
+    // each time (it used to repaint all four mid-scroll on every font).
+    const fontSpec = `300 20px ${font}`
+    let fontReady = !fonts || !fonts.check || fonts.check(fontSpec)
     const repaint = () => {
-      if (disposed) return
+      if (disposed || fontReady) return
+      if (fonts.check && !fonts.check(fontSpec)) return
+      fontReady = true
       texW = 0
       resize()
       draw(performance.now() / 1000)
@@ -1119,7 +1166,7 @@ export function WarpCarousel({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [list, background, glow, warp, font, N])
+  }, [list, background, glow, warp, font, N, near])
 
   React.useEffect(() => {
     if (seconds !== undefined) handles.current.draw()

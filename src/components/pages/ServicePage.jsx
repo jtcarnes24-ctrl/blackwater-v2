@@ -17,9 +17,9 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
         .svc-wrap { max-width: 1100px; margin: 0 auto; padding: clamp(7rem,12vw,10rem) clamp(1.5rem,5vw,4rem) clamp(4rem,8vw,6rem); }
         .svc-wrap.has-hero { padding-top: clamp(3.5rem,7vw,5.5rem); }
         .svc-eyebrow { font-family:'Space Grotesk',sans-serif; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:#5b6675; font-weight:600; margin:0 0 1rem; }
-        .svc-h1 { font-family:'Syne',sans-serif; font-size:clamp(2.4rem,6vw,4.6rem); font-weight:800; line-height:1.02; letter-spacing:-.03em; color:#080808; text-transform:uppercase; margin:0 0 1.5rem; }
+        .svc-h1 { font-family:'Inter', system-ui, sans-serif; font-size:clamp(2.4rem,6vw,4.6rem); font-weight:800; line-height:1.02; letter-spacing:-.03em; color:#080808; text-transform:uppercase; margin:0 0 1.5rem; }
         .svc-intro { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.05rem,1.7vw,1.3rem); line-height:1.6; color:rgba(8,8,8,.72); max-width:62ch; margin:0 0 2.5rem; }
-        .svc-body h2 { font-family:'Syne',sans-serif; font-size:clamp(1.5rem,3vw,2.2rem); font-weight:700; letter-spacing:-.02em; color:#080808; text-transform:uppercase; margin:3.5rem 0 1rem; }
+        .svc-body h2 { font-family:'Inter', system-ui, sans-serif; font-size:clamp(1.5rem,3vw,2.2rem); font-weight:700; letter-spacing:-.02em; color:#080808; text-transform:uppercase; margin:3.5rem 0 1rem; }
         .svc-body p { font-family:'Space Grotesk',sans-serif; font-size:1.02rem; line-height:1.75; color:rgba(8,8,8,.75); max-width:70ch; margin:0 0 1.1rem; }
         .svc-body li { font-family:'Space Grotesk',sans-serif; font-size:1.02rem; line-height:1.7; color:rgba(8,8,8,.75); margin-bottom:.6rem; max-width:70ch; }
         .svc-body ul { padding-left:1.15rem; margin:0 0 1.5rem; }

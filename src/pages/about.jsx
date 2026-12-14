@@ -9,7 +9,6 @@ import { AboutManifesto } from '../components/pages/AboutManifesto'
 import { ResultsSection } from '../components/ResultsSection'
 import { FounderSection } from '../components/FounderSection'
 import { FAQSection } from '../components/FAQSection'
-import { ContactSection } from '../components/ContactSection'
 
 /* Positioning statements only — no performance figures or client claims here.
    The verified numbers live in ResultsSection, which renders below. */
@@ -42,7 +41,6 @@ createRoot(document.getElementById('root')).render(
       <ResultsSection />
       <FounderSection />
       <FAQSection />
-      <ContactSection />
     </Layout>
   </StrictMode>
 )

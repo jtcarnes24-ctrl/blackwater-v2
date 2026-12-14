@@ -103,7 +103,7 @@ export function AboutManifesto({ kicker, statement, beats }) {
         .am-inner { max-width:1240px; margin:0 auto; width:100%; position:relative; z-index:2; }
         .am-kicker { font-family:'Space Grotesk',sans-serif; font-size:.7rem; font-weight:600;
                      letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.45); margin:0 0 2rem; }
-        .am-statement { font-family:'Syne',sans-serif; font-weight:800; text-transform:uppercase;
+        .am-statement { font-family:'Inter', system-ui, sans-serif; font-weight:800; text-transform:uppercase;
                         font-size:clamp(1.8rem,4.6vw,4rem); line-height:1.08; letter-spacing:-.025em;
                         color:#ffffff; margin:0; max-width:20ch; }
         .am-char { will-change:opacity; }

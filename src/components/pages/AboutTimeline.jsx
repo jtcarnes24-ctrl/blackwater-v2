@@ -108,7 +108,7 @@ export function AboutTimeline() {
                     display:flex; flex-direction:column; justify-content:center; height:100%; }
         .tl-kicker { font-family:'Space Grotesk',sans-serif; font-size:.7rem; font-weight:600; letter-spacing:.3em;
                      text-transform:uppercase; color:rgba(255,255,255,.6); margin:0 0 1.5rem; }
-        .tl-title { font-family:'Syne',sans-serif; font-weight:800; text-transform:uppercase; margin:0;
+        .tl-title { font-family:'Inter', system-ui, sans-serif; font-weight:800; text-transform:uppercase; margin:0;
                     font-size:clamp(2.4rem,5.4vw,5.2rem); line-height:.95; letter-spacing:-.035em; }
         .tl-title .emph { display:block; text-transform:none; }
         .tl-sub { font-family:'Space Grotesk',sans-serif; font-size:clamp(1rem,1.3vw,1.12rem); line-height:1.65;
@@ -138,7 +138,7 @@ export function AboutTimeline() {
         .tl-rise { display:block; will-change:transform; }
         .tl-when { font-family:'Space Grotesk',sans-serif; font-size:.7rem; font-weight:600; letter-spacing:.28em;
                    text-transform:uppercase; color:#a9c3ec; }
-        .tl-name { font-family:'Syne',sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:-.02em;
+        .tl-name { font-family:'Inter', system-ui, sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:-.02em;
                    font-size:clamp(1.35rem,2.1vw,2rem); line-height:1.02; margin-top:.6rem; }
         .tl-line { font-family:'Space Grotesk',sans-serif; font-size:clamp(.92rem,1.05vw,1.02rem); line-height:1.6;
                    color:rgba(255,255,255,.68); margin-top:.8rem; max-width:32ch; }

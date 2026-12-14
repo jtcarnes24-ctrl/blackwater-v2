@@ -270,7 +270,7 @@ export function ResultsTunnel({ heading = true, cta = null }) {
         const x = c.x * hs
         return { src: c.src, size: c.size, x, y: c.y, depth: c.depth, rot: inward(x, c.y) }
       })
-      if (scene) scene.resize(w, h, Math.min(window.devicePixelRatio || 1, w < 768 ? 2 : 1.75))
+      if (scene) scene.resize(w, h, Math.min(window.devicePixelRatio || 1, 1.75))
       schedule()
     }
 

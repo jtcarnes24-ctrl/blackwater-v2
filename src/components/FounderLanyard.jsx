@@ -54,11 +54,11 @@ function spaced(ctx, text, x, y, spacing) {
 
 async function buildArt() {
   await Promise.all([
-    document.fonts.load("700 96px 'Syne'"),
+    document.fonts.load("600 96px 'Inter'"),
     document.fonts.load("italic 500 60px 'Playfair Display'"),
     document.fonts.load("600 26px 'Space Grotesk'"),
   ]).catch(() => {})
-  const [photo, mark] = await Promise.all([load('/founder/jack-card.webp'), load('/brand/mark.png')])
+  const [photo, mark] = await Promise.all([load('/founder/jack-card.webp'), load('/brand/mark-bold.png')])
 
   // ---- Front: portrait on its own white backdrop, name panel below.
   const f = document.createElement('canvas'); f.width = W; f.height = H
@@ -77,7 +77,7 @@ async function buildArt() {
   fx.font = "600 24px 'Space Grotesk'"
   spaced(fx, 'BLACKWATER MARKETING', 136, panel + 96, 4.5)
   fx.fillStyle = '#ffffff'
-  fx.font = "700 104px 'Syne'"
+  fx.font = "600 104px 'Inter'"
   fx.fillText('JACK CARNES', 66, panel + 238)
   fx.font = "italic 500 64px 'Playfair Display'"
   fx.fillText('Founder', 72, panel + 318)
@@ -109,7 +109,7 @@ async function buildArt() {
   const sx = st.getContext('2d')
   sx.fillStyle = INK; sx.fillRect(0, 0, st.width, st.height)
   sx.fillStyle = '#ffffff'
-  sx.font = "700 64px 'Syne'"
+  sx.font = "600 64px 'Inter'"
   sx.textBaseline = 'middle'
   const unit = 600
   for (let i = 0; i < st.width / unit; i++) {
@@ -192,7 +192,7 @@ export function FounderLanyard() {
         .fl-copy { max-width:56ch; padding:clamp(5rem,10vw,8rem) 0; }
         .fl-eyebrow { font-family:'Space Grotesk',sans-serif; font-size:.66rem; letter-spacing:.22em;
                       text-transform:uppercase; font-weight:700; color:rgba(255,255,255,.5); margin:0 0 1.1rem; }
-        .fl-h { font-family:'Syne',sans-serif; font-weight:700; text-transform:uppercase;
+        .fl-h { font-family:'Inter', system-ui, sans-serif; font-weight:700; text-transform:uppercase;
                 font-size:clamp(1.9rem,4.2vw,3.6rem); line-height:.98; letter-spacing:-.03em; margin:0 0 1.75rem; }
         .fl-h em { display:block; font-family:'Playfair Display',serif; font-style:italic; font-weight:500;
                    text-transform:none; letter-spacing:-.01em; }

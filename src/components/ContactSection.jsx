@@ -36,7 +36,7 @@ export function ContactSection() {
             variants={clipReveal}
             transition={{ duration: 0.8, ease: easeInOut }}
             style={{
-              fontFamily: "'Syne', sans-serif",
+              fontFamily: "'Inter', system-ui, sans-serif",
               fontSize: 'clamp(2.5rem, 6vw, 6rem)',
               fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 0.95,
               color: '#ffffff', margin: 0,

@@ -68,15 +68,23 @@ export function CommandHero() {
                 /* Sized by the space it has, so on any screen most of the mark stands
            clear and only its last bottom edge sinks behind the glass. */
         .ch-rise { position:relative; flex:1; min-height:190px; margin-top:clamp(1.4rem, 4vh, 3rem); }
-        .ch-rise-in { position:absolute; left:50%; top:0; height:104%; aspect-ratio:1788 / 1660; max-width:86vw; transform:translateX(-50%); }
+        .ch-rise-in { position:absolute; left:50%; top:0; height:104%; aspect-ratio:1200 / 1114; max-width:86vw; transform:translateX(-50%); }
         .ch-mark { position:absolute; inset:0; background:#fff;
                    -webkit-mask:url(/brand/mark-bold.png) center / contain no-repeat; mask:url(/brand/mark-bold.png) center / contain no-repeat; }
         /* One pane from its straight top edge down past the services row and
            on below it (the row sits on it, see-through), so there is no seam.
            The section clips it; the tail below fades black back in over it. */
         .ch-glass { position:absolute; left:0; right:0; top:84%; bottom:-100vh; z-index:1;
-                    -webkit-backdrop-filter:blur(28px); backdrop-filter:blur(28px);
                     background:rgba(255,255,255,.03); border-top:1px solid rgba(255,255,255,.07); }
+        /* Speed pass Dec 13 2026: the frost is no longer a live backdrop-filter
+           (re-blurred by the GPU as the page moves, heavy on phones). The mark
+           is drawn twice: sharp above the glass line, and a blurred copy below
+           it. A filter on a still element is worked out once and cached, and
+           the result looks the same. The line sits at 84% of the space, which
+           is 84/104 = 80.77% down the mark's own box. */
+        .ch-sharp, .ch-frost { position:absolute; inset:0; }
+        .ch-sharp { clip-path:inset(0 0 19.23% 0); }
+        .ch-frost { filter:blur(28px); clip-path:inset(80.77% -90px -90px -90px); }
 
         /* The grid. A hairline across the page, four cells, tick marks at the corners. */
         .ch-grid { position:relative; z-index:2; border-top:1px solid var(--rule); }
@@ -131,7 +139,7 @@ export function CommandHero() {
       </div>
 
       <div className="ch-rise" aria-hidden="true">
-        <div className="ch-rise-in"><Mark /></div>
+        <div className="ch-rise-in"><div className="ch-sharp"><Mark /></div><div className="ch-frost"><Mark /></div></div>
         <div className="ch-glass" />
       </div>
 

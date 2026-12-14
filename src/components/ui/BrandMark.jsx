@@ -13,7 +13,7 @@ export function BrandMark({ className = '', style }) {
       className={className}
       style={{
         display: 'block',
-        aspectRatio: '1788 / 1660',
+        aspectRatio: '1200 / 1114',
         backgroundColor: 'currentColor',
         WebkitMask: 'url(/brand/mark-bold.png) center / contain no-repeat',
         mask: 'url(/brand/mark-bold.png) center / contain no-repeat',

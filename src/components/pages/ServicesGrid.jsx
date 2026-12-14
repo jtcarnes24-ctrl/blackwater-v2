@@ -146,7 +146,7 @@ export function ServicesGrid({
         @media (min-width:900px){ .sg-head { grid-template-columns: 1fr auto; align-items:end; } }
         .sg-eyebrow { font-family:'Space Grotesk',sans-serif; font-size:.7rem; font-weight:600;
                       letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.45); margin:0 0 1.25rem; }
-        .sg-h1 { font-family:'Syne',sans-serif; font-weight:800; text-transform:uppercase;
+        .sg-h1 { font-family:'Inter', system-ui, sans-serif; font-weight:800; text-transform:uppercase;
                  font-size:clamp(2.2rem,5.5vw,4rem); line-height:1; letter-spacing:-.03em; color:#fff; margin:0; }
         .sg-h1 .emph { display:block; text-transform:none; }
         .sg-lede { font-family:'Space Grotesk',sans-serif; font-size:clamp(.98rem,1.3vw,1.08rem);
@@ -183,7 +183,7 @@ export function ServicesGrid({
         .sg-label span { font-family:'Space Grotesk',sans-serif; font-size:.62rem; font-weight:600;
                          letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.62); }
 
-        .sg-title { font-family:'Syne',sans-serif; font-weight:700; text-transform:uppercase;
+        .sg-title { font-family:'Inter', system-ui, sans-serif; font-weight:700; text-transform:uppercase;
                     font-size:clamp(1rem,1.5vw,1.15rem); line-height:1.25; letter-spacing:-.01em;
                     color:#fff; margin:0 0 .9rem; }
         .sg-title span { display:block; }

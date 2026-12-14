@@ -21,7 +21,7 @@ export function MethodSystems({ eyebrow, heading, emph, standfirst, systems, hid
                    padding: clamp(7rem,12vw,9rem) clamp(1.5rem,5vw,4rem) clamp(3rem,6vw,5rem); }
         .ms-eyebrow { font-family:'Space Grotesk',sans-serif; font-size:.7rem; font-weight:600;
                       letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.6); margin:0 0 1.5rem; }
-        .ms-h1 { font-family:'Syne',sans-serif; font-weight:800; text-transform:uppercase;
+        .ms-h1 { font-family:'Inter', system-ui, sans-serif; font-weight:800; text-transform:uppercase;
                  font-size:clamp(2.6rem,8vw,7rem); line-height:.95; letter-spacing:-.035em;
                  color:#ffffff; margin:0; max-width:14ch; }
         .ms-standfirst { font-family:'Space Grotesk',sans-serif; font-size:clamp(1rem,1.5vw,1.15rem);

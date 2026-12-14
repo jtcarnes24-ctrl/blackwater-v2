@@ -45,7 +45,7 @@ const CSS = `
     margin: 0 0 1.1rem;
   }
   .fdr-h {
-    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
     font-size: clamp(1.9rem, 4.4vw, 3.6rem);
     line-height: 0.98; letter-spacing: -0.03em;
     text-transform: uppercase; margin: 0 0 1.5rem;

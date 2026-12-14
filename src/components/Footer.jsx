@@ -6,6 +6,8 @@
  * Without this footer every page except the homepage would be orphaned and
  * discoverable only through the sitemap. Plain <a> tags, always in the DOM.
  */
+import { useApply } from './ui/ApplyModal'
+
 const GROUPS = [
   {
     heading: 'Services',
@@ -33,6 +35,7 @@ const GROUPS = [
 ]
 
 export function Footer() {
+  const { openApply } = useApply()
   return (
     <footer style={{ background: '#080808', color: '#fff', padding: 'clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem) 2.5rem' }}>
       <style>{`
@@ -44,6 +47,18 @@ export function Footer() {
                    display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:center;
                    font-family:'Space Grotesk',sans-serif; font-size:.8rem; color:rgba(255,255,255,.55); }
         .ft-base a { color:rgba(255,255,255,.55); text-decoration:none; }
+        /* Dec 14 2026: the big "Let's grow your brand." block above the footer
+           was removed from every page but /contact/; the apply button lives
+           here instead, in the hero's square white mono style. */
+        .ft-cta { margin-left:auto; display:flex; flex-direction:column; align-items:flex-start; gap:1rem; max-width:22rem; }
+        .ft-cta p { margin:0; font-family:'Space Grotesk',sans-serif; font-size:.95rem; line-height:1.55; color:rgba(255,255,255,.72); }
+        .ft-apply { display:inline-flex; align-items:center; gap:.7rem; border:0; border-radius:3px; background:#fff; color:#000; cursor:pointer;
+                    font:500 .74rem/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing:.12em; text-transform:uppercase;
+                    padding:1rem 1.5rem; transition:background .2s ease; }
+        .ft-apply:hover { background:#d9dfe6; }
+        .ft-apply i { font-style:normal; transition:transform .25s ease; }
+        .ft-apply:hover i { transform:translateX(3px); }
+        @media (max-width:699px) { .ft-cta { margin-left:0; } }
         .ft-base a:hover { color:#fff; }
 
         /* Full-bleed wordmark. Cancels the footer's own side padding with
@@ -81,6 +96,11 @@ export function Footer() {
             ))}
           </nav>
         ))}
+        <div className="ft-cta">
+          <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: '.7rem', letterSpacing: '.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,.5)', fontWeight: 600, margin: 0 }}>Work with us</h3>
+          <p>Tell us about your store and we'll see if we're a fit.</p>
+          <button type="button" className="ft-apply" onClick={openApply}>Apply now <i aria-hidden="true">→</i></button>
+        </div>
       </div>
 
       <div className="ft-base">
@@ -88,6 +108,7 @@ export function Footer() {
         <span style={{ display: 'flex', gap: '1.25rem' }}>
           <a href="/privacy.html">Privacy</a>
           <a href="https://www.instagram.com/blackwatermrkting/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.instagram.com/thejackcarnes/" target="_blank" rel="noopener noreferrer">@thejackcarnes</a>
         </span>
       </div>
 

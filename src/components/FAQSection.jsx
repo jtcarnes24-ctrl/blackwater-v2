@@ -40,7 +40,7 @@ function FAQRow({ item, isOpen, onToggle, t }) {
         }}
       >
         <span style={{
-          fontFamily: "'Syne', sans-serif",
+          fontFamily: "'Inter', system-ui, sans-serif",
           fontSize: 'clamp(1.15rem, 2.4vw, 1.4rem)',
           fontWeight: 700, letterSpacing: '-0.01em',
           color: t.ink, lineHeight: 1.25,
@@ -122,7 +122,7 @@ export function FAQSection({ dark = false }) {
           variants={fadeUp}
           transition={{ duration: 0.6, ease: easeOut }}
           style={{
-            fontFamily: "'Syne', sans-serif",
+            fontFamily: "'Inter', system-ui, sans-serif",
             fontSize: 'clamp(2.2rem, 6vw, 4.5rem)',
             fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.02,
             color: t.ink, textAlign: 'center', margin: 0,

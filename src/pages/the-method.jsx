@@ -5,7 +5,6 @@ import { Layout } from '../Layout'
 import { MethodSystems } from '../components/pages/MethodSystems'
 import { PageHero } from '../components/pages/PageHero'
 import { PAGE_HEROES } from '../lib/pageHeroes'
-import { ContactSection } from '../components/ContactSection'
 
 /* Lead copy matches the four pillars in FlowGroup1 (simplified Nov 24 2026).
    The closing lines describe how the work is run; they deliberately contain
@@ -44,7 +43,6 @@ createRoot(document.getElementById('root')).render(
         standfirst="Four steps, run as one system. Every account we take on follows them."
         systems={systems}
       />
-      <ContactSection />
     </Layout>
   </StrictMode>
 )

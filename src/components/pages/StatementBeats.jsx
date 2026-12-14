@@ -54,7 +54,7 @@ export function StatementBeats({ beats }) {
         .sb-beat:last-child { margin-bottom:0; }
         .sb-kicker { font-family:'Space Grotesk',sans-serif; font-size:.7rem; font-weight:600;
                      letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.6); margin:0 0 1rem; }
-        .sb-beat h2 { font-family:'Syne',sans-serif; font-weight:800; text-transform:uppercase;
+        .sb-beat h2 { font-family:'Inter', system-ui, sans-serif; font-weight:800; text-transform:uppercase;
                       font-size:clamp(1.7rem,3.6vw,3rem); line-height:1.06; letter-spacing:-.025em;
                       color:#ffffff; margin:0; max-width:14ch; }
         .sb-beat p.sb-p { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.02rem,1.4vw,1.18rem);

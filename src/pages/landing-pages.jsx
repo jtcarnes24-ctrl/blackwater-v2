@@ -4,7 +4,6 @@ import '../index.css'
 import { Layout } from '../Layout'
 import { ServicePage } from '../components/pages/ServicePage'
 import { PAGE_HEROES } from '../lib/pageHeroes'
-import { ContactSection } from '../components/ContactSection'
 
 const sections = [
   {
@@ -102,7 +101,6 @@ createRoot(document.getElementById('root')).render(
         work={work}
         faqs={faqs}
       />
-      <ContactSection />
     </Layout>
   </StrictMode>
 )
