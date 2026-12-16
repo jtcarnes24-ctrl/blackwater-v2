@@ -89,7 +89,6 @@ const CSS = `
 .sb-wrap { max-width:1240px; margin:0 auto; }
 .sb-h { margin:0 0 clamp(1.25rem,2.5vw,2rem); font-family:'Inter',system-ui,sans-serif; font-weight:500; text-transform:uppercase;
         font-size:clamp(2.6rem,6.4vw,5.6rem); line-height:.95; letter-spacing:-.04em; }
-.sb-h .emph { text-transform:none; letter-spacing:-.01em; }
 .sb-row { display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; margin-bottom:clamp(2rem,4vw,3rem); }
 .sb-lede { margin:0; max-width:46ch; font-family:'Space Grotesk',sans-serif; font-size:clamp(.88rem,1vw,.98rem); line-height:1.6; color:rgba(255,255,255,.68); }
 .sb-more { display:inline-flex; align-items:center; gap:.35rem; text-decoration:none; flex-shrink:0; }

@@ -41,7 +41,7 @@ export function CommandHero() {
   return (
     <section id="hero" className="ch" aria-label="BlackWater Marketing">
       <style>{`
-        .ch { --pad:clamp(1.25rem, 4vw, 4rem); --rule:rgba(255,255,255,.12); --mono:ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        .ch { --pad:clamp(1.25rem, 4vw, 4rem); --rule:rgba(255,255,255,.12); --mono:'Inter',sans-serif;
               position:relative; background:#000; color:#fff;
               font-family:'Inter', system-ui, sans-serif; overflow:hidden; isolation:isolate; }
 

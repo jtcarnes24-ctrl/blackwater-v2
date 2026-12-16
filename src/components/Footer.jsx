@@ -54,7 +54,7 @@ export function Footer() {
         .ft-cta { margin-left:auto; display:flex; flex-direction:column; align-items:flex-start; gap:1rem; max-width:22rem; }
         .ft-cta p { margin:0; font-family:'Space Grotesk',sans-serif; font-size:.95rem; line-height:1.55; color:rgba(255,255,255,.72); }
         .ft-apply { display:inline-flex; align-items:center; gap:.7rem; border:0; border-radius:3px; background:#fff; color:#000; cursor:pointer;
-                    font:500 .74rem/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing:.12em; text-transform:uppercase;
+                    font:500 .74rem/1 'Inter',sans-serif; letter-spacing:.12em; text-transform:uppercase;
                     padding:1rem 1.5rem; transition:background .2s ease; }
         .ft-apply:hover { background:#d9dfe6; }
         .ft-apply i { font-style:normal; transition:transform .25s ease; }
@@ -62,30 +62,27 @@ export function Footer() {
         @media (max-width:699px) { .ft-cta { margin-left:0; } }
         .ft-base a:hover { color:#fff; }
 
-        /* Full-bleed wordmark. Cancels the footer's own side padding with
-           matching negative margins so the type reaches both viewport edges,
-           and eats the bottom padding so it sits flush on the floor.
-           Font is the preloader's Playfair italic, deliberately, so the
-           curtain at the top of the visit and the sign-off at the bottom
-           are the same mark. */
-        .ft-wordmark {
+        /* Dec 15 2026 (Jack): the sign-off is the hero's mark, not the
+           BlackWater wordmark. Same treatment as the hero: Jack's own
+           artwork (/brand/mark-bold.webp) as a mask, the top standing sharp,
+           the bottom sinking behind frosted glass, and the floor of the page
+           cutting it off. Frost = a blurred copy clipped below the glass
+           line (no live backdrop-filter, same as the hero speed pass). */
+        .ft-mark {
+          --mw: min(62vw, 34rem);
+          position: relative;
+          height: calc(var(--mw) * 1114 / 1200 * .96);
           margin: clamp(2.5rem,6vw,4rem) calc(-1 * clamp(1.5rem,5vw,4rem)) -2.5rem;
           overflow: hidden;
-          line-height: 0;
         }
-        .ft-wordmark span {
-          display: block;
-          font-family: 'Playfair Display', serif;
-          font-style: italic;
-          font-weight: 500;
-          font-size: 20.5vw;
-          line-height: 0.78;
-          letter-spacing: -0.025em;
-          color: #f2f0ec;
-          white-space: nowrap;
-          text-align: center;
-          user-select: none;
-        }
+        .ft-mark-in { position:absolute; left:50%; top:0; width:var(--mw); aspect-ratio:1200 / 1114; transform:translateX(-50%); }
+        .ft-sharp, .ft-frost { position:absolute; inset:0; }
+        .ft-mark-in i { position:absolute; inset:0; background:#f2f0ec;
+          -webkit-mask:url(/brand/mark-bold.webp) center / contain no-repeat; mask:url(/brand/mark-bold.webp) center / contain no-repeat; }
+        .ft-sharp { clip-path:inset(0 0 26% 0); }
+        .ft-frost { filter:blur(24px); clip-path:inset(74% -200px -400px -200px); }
+        .ft-glass { position:absolute; left:0; right:0; bottom:0; top:calc(var(--mw) * 1114 / 1200 * .74); z-index:1;
+          background:rgba(255,255,255,.03); border-top:1px solid rgba(255,255,255,.07); }
       `}</style>
 
       <div className="ft-grid">
@@ -113,7 +110,10 @@ export function Footer() {
         </span>
       </div>
 
-      <div className="ft-wordmark" aria-hidden="true"><span>BlackWater</span></div>
+      <div className="ft-mark" aria-hidden="true">
+        <div className="ft-mark-in"><div className="ft-sharp"><i /></div><div className="ft-frost"><i /></div></div>
+        <div className="ft-glass" />
+      </div>
     </footer>
   )
 }

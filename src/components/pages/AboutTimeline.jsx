@@ -110,7 +110,7 @@ export function AboutTimeline() {
                      text-transform:uppercase; color:rgba(255,255,255,.6); margin:0 0 1.5rem; }
         .tl-title { font-family:'Inter', system-ui, sans-serif; font-weight:800; text-transform:uppercase; margin:0;
                     font-size:clamp(2.4rem,5.4vw,5.2rem); line-height:.95; letter-spacing:-.035em; }
-        .tl-title .emph { display:block; text-transform:none; }
+        .tl-title .emph { display:block; }
         .tl-sub { font-family:'Space Grotesk',sans-serif; font-size:clamp(1rem,1.3vw,1.12rem); line-height:1.65;
                   color:rgba(255,255,255,.7); margin:1.75rem 0 0; max-width:34ch; }
 

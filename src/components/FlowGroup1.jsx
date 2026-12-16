@@ -56,7 +56,7 @@ export function FlowGroup1() {
           .wc-cap { display: grid; max-width: 820px; margin: clamp(.5rem, 2vw, 1.5rem) auto 0; text-align: center; }
           .wc-cap > div { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
           .wc-cap > div.is-on { opacity: 1; transform: none; pointer-events: auto; }
-          .wc-cap-num { margin: 0 0 .9rem; font: 500 .66rem/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .2em; color: #fff; }
+          .wc-cap-num { margin: 0 0 .9rem; font: 500 .66rem/1 'Inter',sans-serif; letter-spacing: .2em; color: #fff; }
           .wc-cap-num span { color: rgba(255,255,255,.4); }
           .wc-cap-title { margin: 0 0 .8rem; font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: #fff; }
           .wc-cap-desc { margin: 0 auto; max-width: 56ch; font-size: clamp(.92rem, 1.2vw, 1.05rem); line-height: 1.6; color: rgba(255,255,255,.62); }

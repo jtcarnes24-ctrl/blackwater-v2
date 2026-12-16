@@ -140,7 +140,6 @@ const CSS = `
 .rc-wrap { max-width:1240px; margin:0 auto; }
 .rc-h { margin:0 0 clamp(1.25rem,2.5vw,2rem); font-family:'Inter',system-ui,sans-serif; font-weight:500; text-transform:uppercase;
         font-size:clamp(2.6rem,6.4vw,5.6rem); line-height:.95; letter-spacing:-.04em; }
-.rc-h .emph { text-transform:none; letter-spacing:-.01em; }
 .rc-row { display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; margin-bottom:clamp(2rem,4vw,3rem); }
 .rc-lede { margin:0; max-width:50ch; font-family:'Space Grotesk',sans-serif; font-size:clamp(.88rem,1vw,.98rem); line-height:1.6; color:rgba(255,255,255,.68); }
 .rc-more { display:inline-flex; align-items:center; gap:.35rem; flex-shrink:0; border:0; padding:0; background:none; cursor:pointer; }
@@ -165,7 +164,7 @@ const CSS = `
 .rc-num { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#fff; color:#080808;
           font:600 .7rem/1 'Inter',system-ui,sans-serif; }
 .rc-c .rc-num { background:#080808; color:#fff; }
-.rc-roas, .rc-tag { font:500 .64rem/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace; letter-spacing:.16em; text-transform:uppercase;
+.rc-roas, .rc-tag { font:500 .64rem/1 'Inter',sans-serif; letter-spacing:.16em; text-transform:uppercase;
                     padding:.5rem .7rem; border-radius:999px; border:1px solid currentColor; opacity:.75; }
 .rc-tag { align-self:flex-start; }
 .rc-shot { display:block; width:100%; height:auto; max-height:15rem; object-fit:contain; object-position:left top;
@@ -181,10 +180,10 @@ const CSS = `
 .rc-text .rc-big { font-size:clamp(1.8rem,3vw,2.6rem); letter-spacing:-.035em; margin-bottom:.4rem; }
 .rc-text p { margin:0; font-family:'Space Grotesk',sans-serif; font-size:clamp(.8rem,.9vw,.86rem); line-height:1.55; color:rgba(255,255,255,.68); }
 .rc-text dl { margin:0; display:grid; gap:.55rem; }
-.rc-text dt { font:500 .6rem/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace; letter-spacing:.18em; text-transform:uppercase; opacity:.5; margin-bottom:.3rem; }
+.rc-text dt { font:500 .6rem/1 'Inter',sans-serif; letter-spacing:.18em; text-transform:uppercase; opacity:.5; margin-bottom:.3rem; }
 .rc-text dd { margin:0; font-family:'Space Grotesk',sans-serif; font-size:clamp(.8rem,.9vw,.86rem); line-height:1.5; color:rgba(255,255,255,.72); }
 .rc-c .rc-text dd { color:rgba(8,8,8,.72); }
-.rc-sub { margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); font:500 .7rem/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+.rc-sub { margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); font:500 .7rem/1 'Inter',sans-serif;
           letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.55); }
 .rc-grid-more { display:grid; gap:clamp(.75rem,1.2vw,1rem); grid-template-columns:repeat(3, 1fr); }
 .rc-grid-more .rc-shot { max-height:13rem; }

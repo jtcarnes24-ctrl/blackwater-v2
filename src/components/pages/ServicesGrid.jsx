@@ -112,7 +112,7 @@ export function ServicesGrid({
                       letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.45); margin:0 0 1.25rem; }
         .sg-h1 { font-family:'Inter', system-ui, sans-serif; font-weight:800; text-transform:uppercase;
                  font-size:clamp(2.2rem,5.5vw,4rem); line-height:1; letter-spacing:-.03em; color:#fff; margin:0; }
-        .sg-h1 .emph { display:block; text-transform:none; }
+        .sg-h1 .emph { display:block; }
         .sg-lede { font-family:'Space Grotesk',sans-serif; font-size:clamp(.98rem,1.3vw,1.08rem);
                    line-height:1.65; color:rgba(255,255,255,.62); margin:1.5rem 0 0; max-width:54ch; }
 
