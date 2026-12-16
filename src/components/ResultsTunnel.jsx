@@ -392,6 +392,12 @@ export function ResultsTunnel({ heading = true, cta = null }) {
         .rt-edge { position:absolute; left:0; right:0; top:0; height:var(--rt-fade); z-index:1; pointer-events:none;
                    background:${ramp('to top')}; will-change:transform; }
         .rt-edge-b { background:${ramp('to bottom')}; transform:translate3d(0,200vh,0); }
+        /* Dec 15 2026: the moving bottom ramp above is set from script and can
+           trail the scroll by a frame, which showed cards as thin white lines
+           right on the seam with the next section. This one is pinned to the
+           section's own bottom, so it moves with the page and never trails. */
+        .rt::after { content:''; position:absolute; left:0; right:0; bottom:0; height:var(--rt-fade); z-index:3; pointer-events:none;
+                     background:${ramp('to bottom')}; }
         /* lvh, not svh: sized to the screen with Safari's toolbar hidden, so no
            strip without cards opens up at the bottom when the toolbar slides away. */
         .rt-stage { position:sticky; top:0; height:100vh; height:100lvh; overflow:hidden; background:#080808; }

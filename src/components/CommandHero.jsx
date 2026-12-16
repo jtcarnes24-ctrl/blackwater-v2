@@ -84,24 +84,25 @@ export function CommandHero() {
            is 84/104 = 80.77% down the mark's own box. */
         .ch-sharp, .ch-frost { position:absolute; inset:0; }
         .ch-sharp { clip-path:inset(0 0 19.23% 0); }
-        .ch-frost { filter:blur(28px); clip-path:inset(80.77% -90px -90px -90px); }
+        .ch-frost { filter:blur(28px); clip-path:inset(80.77% -200px -400px -200px); }
 
         /* The grid. A hairline across the page, four cells, tick marks at the corners. */
-        .ch-grid { position:relative; z-index:2; border-top:1px solid var(--rule); }
-        .ch-glow { position:absolute; left:50%; top:0; width:min(90vw, 900px); height:340px; transform:translate(-50%, -1px); pointer-events:none; z-index:-1;
-                   background:radial-gradient(50% 70% at 50% 0%, rgba(255,255,255,.1), transparent 100%); }
-        .ch-row { display:grid; grid-template-columns:repeat(4, 1fr); margin:0 var(--pad); border-left:1px solid var(--rule); }
-        .ch-cell { position:relative; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.25rem 1.25rem;
-                   border-right:1px solid var(--rule); color:#fff; text-decoration:none; font-size:.92rem; transition:background .25s ease; }
-        .ch-cell:hover { background:rgba(255,255,255,.04); }
-        .ch-cell span { display:flex; align-items:baseline; gap:.9rem; }
-        .ch-cell small { font:500 .62rem/1 var(--mono); letter-spacing:.16em; color:rgba(255,255,255,.45); }
-        .ch-cell svg { flex:none; transition:transform .25s ease; }
-        .ch-cell:hover svg { transform:translateX(3px); }
-        .ch-tick { position:absolute; width:9px; height:9px; pointer-events:none; }
-        .ch-tick::before, .ch-tick::after { content:''; position:absolute; background:rgba(255,255,255,.6); }
-        .ch-tick::before { left:4px; top:0; width:1px; height:9px; }
-        .ch-tick::after { top:4px; left:0; width:9px; height:1px; }
+        .ch-grid { position:relative; z-index:2; }
+        /* Dec 15 2026: the four cells on the glass now match the homepage
+           services boxes below (outlined, 16px corners, Inter caps, the first one white),
+           so the hero and that section read as one set. */
+        .ch-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(.6rem, 1vw, .9rem); margin:0 var(--pad); padding:clamp(.9rem, 2vh, 1.25rem) 0; }
+        .ch-cell { position:relative; display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:1rem 1.1rem;
+                   border:1px solid rgba(255,255,255,.38); border-radius:16px; background:rgba(255,255,255,.03); color:#fff; text-decoration:none;
+                   font-family:'Inter', system-ui, sans-serif; font-weight:500; font-size:.86rem; text-transform:uppercase; letter-spacing:.01em;
+                   transition:border-color .25s, background .25s; }
+        .ch-cell:hover { border-color:#fff; background:rgba(255,255,255,.06); }
+        .ch-cell.is-lit { background:#fff; color:#080808; border-color:#fff; }
+        .ch-cell.is-lit:hover { background:#ececec; border-color:#ececec; }
+        .ch-cell:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+        .ch-cell > span { display:flex; align-items:center; gap:.75rem; min-width:0; }
+        .ch-cell svg { flex:none; opacity:.8; transition:transform .25s ease, opacity .25s ease; }
+        .ch-cell:hover svg { transform:translateX(3px); opacity:1; }
         /* Columns run on below the row and fade out, like the reference's footer grid. */
         /* Glass carries on under here, then black fades back in over it. */
         .ch-tail { position:relative; z-index:2; height:clamp(9rem, 26vh, 17rem); background:linear-gradient(transparent, #000 94%); }
@@ -125,7 +126,7 @@ export function CommandHero() {
           .ch-tail { height:8rem; }
           .ch-cols { grid-template-columns:repeat(2, 1fr); }
           .ch-row { grid-template-columns:repeat(2, 1fr); }
-          .ch-cell { border-bottom:1px solid var(--rule); padding:1.05rem .9rem; font-size:.85rem; }
+          .ch-cell { padding:.85rem .9rem; font-size:.76rem; }
           .ch-hide-m { display:none; }
         }
       `}</style>
@@ -144,21 +145,17 @@ export function CommandHero() {
       </div>
 
       <div className="ch-grid">
-        <div className="ch-glow" aria-hidden="true" />
         <nav className="ch-row" aria-label="Services">
           {CELLS.map((c) => (
-            <a key={c.href} className="ch-cell" href={c.href}>
-              <span><small>{c.n}</small>{c.label}</span>
+            <a key={c.href} className={`ch-cell${c.n === '01' ? ' is-lit' : ''}`} href={c.href}>
+              <span>{c.label}</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.5 7h11M8 2.5 12.5 7 8 11.5" /></svg>
             </a>
           ))}
         </nav>
-        {/* Tick marks where the rule meets the outer columns. */}
-        <span className="ch-tick ch-hide-m" style={{ left: 'calc(var(--pad) - 4px)', top: -5 }} aria-hidden="true" />
-        <span className="ch-tick ch-hide-m" style={{ right: 'calc(var(--pad) - 5px)', top: -5 }} aria-hidden="true" />
       </div>
       </div>
-      <div className="ch-tail" aria-hidden="true"><div className="ch-cols"><i /><i /><i /><i /></div></div>
+      <div className="ch-tail" aria-hidden="true" />
     </section>
   )
 }

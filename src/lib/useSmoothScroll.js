@@ -13,8 +13,10 @@ gsap.registerPlugin(ScrollTrigger)
 export function useSmoothScroll() {
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Dec 15 2026: was duration 1.2 with an expo ease, a long glide that
+      // made every scroll animation trail the wheel. lerp 0.1 is Lenis's own
+      // default: still smooth, settles in about a third of a second.
+      lerp: 0.1,
       smoothWheel: true,
     })
     lenis.on('scroll', ScrollTrigger.update)

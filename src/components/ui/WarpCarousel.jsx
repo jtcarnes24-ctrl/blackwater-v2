@@ -847,34 +847,27 @@ export function WarpCarousel({
   React.useEffect(() => {
     const el = wrapRef.current
     if (!el || near) return
-    // ...and then only once scrolling has paused for a moment and the
-    // browser is idle, so the setup never lands on a moving page.
-    let lastScroll = 0
+    // Dec 15 2026: this used to wait for scrolling to stop for 200ms, but
+    // smooth scroll keeps firing scroll events, so on a normal scroll the
+    // cards never built in time. Now it builds as soon as the browser has a
+    // free moment once the carousel is within two screens.
     let timer = 0
     let idleId = 0
-    const onScroll = () => { lastScroll = performance.now() }
     const whenStill = () => {
-      const wait = 200 - (performance.now() - lastScroll)
-      if (wait > 0) { timer = setTimeout(whenStill, wait); return }
-      const go = () => {
-        if (performance.now() - lastScroll < 200) whenStill()
-        else setNear(true)
-      }
-      if (window.requestIdleCallback) idleId = window.requestIdleCallback(go, { timeout: 1200 })
+      const go = () => setNear(true)
+      if (window.requestIdleCallback) idleId = window.requestIdleCallback(go, { timeout: 250 })
       else timer = setTimeout(go, 1)
     }
     const io = new IntersectionObserver((ents) => {
       if (!ents.some((e) => e.isIntersecting)) return
       io.disconnect()
       whenStill()
-    }, { rootMargin: '150% 0px' })
+    }, { rootMargin: '200% 0px' })
     io.observe(el)
-    window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       io.disconnect()
       clearTimeout(timer)
       if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId)
-      window.removeEventListener('scroll', onScroll)
     }
   }, [near])
 

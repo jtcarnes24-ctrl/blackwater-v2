@@ -51,24 +51,42 @@ const GROUPS = [
   ],
 ]
 
+/* Dec 15 2026: the rest of the solid screenshots, numbers only. No "stuck"
+   or "did" lines here: those were confirmed per account by Jack, and these
+   accounts were not, so nothing is said about them beyond the screenshot.
+   Every figure is read off the image (Shopify comparison is the period
+   before, as Shopify shows it). Left out on purpose: tables with no totals
+   or tiny spend, a dashboard showing chargebacks, a 2024 one with 21 orders,
+   two copies of one chart with different totals (r15/r16), and the dark
+   Shopify set whose +46% and +56% repeat across different stores. */
+const MORE = [
+  { store: true, light: true, img: '/results-tunnel/r28.webp', w: 760, h: 544, big: '$103,054', line: 'In store sales in 30 days, up 56% on the 30 days before.' },
+  { img: '/results-tunnel/r27.webp', w: 760, h: 474, spent: '$846', made: '$3,675', roas: '4.35x' },
+  { store: true, light: true, img: '/results-tunnel/r25.webp', w: 760, h: 517, big: '$7,079', line: 'In store sales in one day, up 265% on the day before.' },
+  { img: '/results-tunnel/r32.webp', w: 760, h: 412, spent: '$586', made: '$2,884', roas: '4.92x' },
+  { store: true, light: true, img: '/results/result-2.webp', w: 736, h: 640, big: '$7,659', line: 'In store sales in one day, up 25%. 159 orders.' },
+  { store: true, light: true, img: '/results/result-5.webp', w: 552, h: 411, big: '$5,440', line: 'In store sales in one day, up 58%.' },
+]
+
 let n = 0
 const NUMBERED = GROUPS.map((g) => g.map((c) => (c.store ? c : { ...c, num: String(++n).padStart(2, '0') })))
+const MORE_NUMBERED = MORE.map((c) => (c.store ? c : { ...c, num: String(++n).padStart(2, '0') }))
 
 function Card(c) {
   if (c.store) {
     return (
-      <article className={`rc-box rc-${c.area} rc-store`}>
+      <article className={`rc-box${c.area ? ` rc-${c.area}` : ''} rc-store`}>
         <span className="rc-tag">Shopify</span>
         <div className="rc-text rc-text-top">
           <h3 className="rc-big">{c.big}</h3>
           <p>{c.line}</p>
         </div>
-        <img className="rc-shot dark rc-shot-end" src={c.img} width={c.w} height={c.h} alt={`Shopify dashboard showing ${c.big} in total sales`} loading="lazy" decoding="async" />
+        <img className={`rc-shot${c.light ? '' : ' dark'} rc-shot-end`} src={c.img} width={c.w} height={c.h} alt={`Shopify dashboard showing ${c.big} in total sales`} loading="lazy" decoding="async" />
       </article>
     )
   }
   return (
-    <article className={`rc-box rc-${c.area}`}>
+    <article className={`rc-box${c.area ? ` rc-${c.area}` : ''}`}>
       <div className="rc-top">
         <span className="rc-num">{c.num}</span>
         <span className="rc-roas">{c.roas} ROAS</span>
@@ -76,10 +94,12 @@ function Card(c) {
       <img className="rc-shot" src={c.img} width={c.w} height={c.h} alt={`Ads Manager: ${c.spent} spent, ${c.made} in sales`} loading="lazy" decoding="async" />
       <div className="rc-text">
         <h3>{c.spent} spent <span aria-hidden="true">→</span><span className="sr-only">,</span> {c.made} in sales</h3>
-        <dl>
-          <div><dt>Stuck on</dt><dd>{c.stuck}</dd></div>
-          <div><dt>What we did</dt><dd>{c.did}</dd></div>
-        </dl>
+        {c.stuck && (
+          <dl>
+            <div><dt>Stuck on</dt><dd>{c.stuck}</dd></div>
+            <div><dt>What we did</dt><dd>{c.did}</dd></div>
+          </dl>
+        )}
       </div>
     </article>
   )
@@ -106,6 +126,10 @@ export function ResultsCases() {
             {g.map((c) => <Card key={c.img} {...c} />)}
           </div>
         ))}
+        <h3 className="rc-sub">More results</h3>
+        <div className="rc-grid-more">
+          {MORE_NUMBERED.map((c) => <Card key={c.img} {...c} />)}
+        </div>
       </div>
     </section>
   )
@@ -160,14 +184,20 @@ const CSS = `
 .rc-text dt { font:500 .6rem/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace; letter-spacing:.18em; text-transform:uppercase; opacity:.5; margin-bottom:.3rem; }
 .rc-text dd { margin:0; font-family:'Space Grotesk',sans-serif; font-size:clamp(.8rem,.9vw,.86rem); line-height:1.5; color:rgba(255,255,255,.72); }
 .rc-c .rc-text dd { color:rgba(8,8,8,.72); }
+.rc-sub { margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); font:500 .7rem/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+          letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+.rc-grid-more { display:grid; gap:clamp(.75rem,1.2vw,1rem); grid-template-columns:repeat(3, 1fr); }
+.rc-grid-more .rc-shot { max-height:13rem; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
 @media (max-width:899px) {
+  .rc-grid-more { grid-template-columns:1fr 1fr; }
   .rc-row { flex-direction:column; align-items:flex-start; }
   .rc-grid, .rc-grid.flip { grid-template-columns:1fr 1fr; grid-template-areas:"a a" "b b" "c d" "e e"; }
 }
 @media (max-width:559px) {
   .rc-grid, .rc-grid.flip { grid-template-columns:1fr; grid-template-areas:"a" "b" "c" "d" "e"; }
   .rc-shot { max-height:13rem; }
+  .rc-grid-more { grid-template-columns:1fr; }
 }
 `
