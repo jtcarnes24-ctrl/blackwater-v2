@@ -25,10 +25,10 @@ export function StatementBeats({ beats }) {
       rows.forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 60 },
+          { opacity: 0, y: 40 },
           {
             opacity: 1, y: 0, ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 45%', scrub: 0.6 },
+            scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 78%', scrub: 0.3 },
           }
         )
       })

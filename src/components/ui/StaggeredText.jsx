@@ -67,7 +67,7 @@ export function StaggeredText({
         initial="hidden"
         {...(trigger === 'mount'
           ? { animate: 'show' }
-          : { whileInView: 'show', viewport: { once, margin: '0px 0px -4% 0px' } })}
+          : { whileInView: 'show', viewport: { once, margin: '0px 0px 8% 0px' } })}
         transition={{ staggerChildren: stagger, delayChildren: delay }}
         style={{ display: 'inline' }}
       >

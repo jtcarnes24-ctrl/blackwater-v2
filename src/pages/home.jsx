@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../index.css'
 import { Layout } from '../Layout'
-import { CommandHero } from '../components/CommandHero'
+import { CardHero } from '../components/CardHero'
 import { ResultsTunnel } from '../components/ResultsTunnel'
 import { ServicesSection } from '../components/ServicesSection'
 import { FlowGroup1 } from '../components/FlowGroup1'
@@ -12,7 +12,7 @@ import { FAQSection } from '../components/FAQSection'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Layout showPreloader dark>
-      <CommandHero />
+      <CardHero />
       <ResultsTunnel cta={<a className="rt-all" href="/results/">See all results <span aria-hidden="true">→</span></a>} />
       <ServicesSection />
       <FlowGroup1 />

@@ -93,7 +93,7 @@ function FAQRow({ item, isOpen, onToggle, t }) {
   )
 }
 
-export function FAQSection({ dark = false }) {
+export function FAQSection({ dark = true }) {  // Dec 16 2026: every page is black
   const t = tone(dark)
   // -1, not 0: every answer starts closed, so the list reads as a list of
   // questions rather than opening on one the reader did not ask.

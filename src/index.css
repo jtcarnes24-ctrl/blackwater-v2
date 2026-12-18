@@ -27,8 +27,8 @@ html {
 }
 
 body {
-  background: var(--white);
-  color: var(--ink);
+  background: #000;   /* Dec 16 2026: all pages black */
+  color: #fff;
   font-family: 'Space Grotesk', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;

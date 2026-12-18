@@ -33,7 +33,10 @@ export const staggerContainer = (stagger = 0.1, delay = 0) => ({
   },
 })
 
-export const viewport = { once: true, margin: '-80px' }
+// Dec 16 2026 (Jack: "a little too late"): was -80px, so a section had to be
+// 80px on screen before it started moving. Now it starts just before it
+// scrolls in, and is mid-motion as it appears.
+export const viewport = { once: true, margin: '0px 0px 8% 0px' }
 
 export const easeOut = [0.22, 1, 0.36, 1]
 export const easeInOut = [0.76, 0, 0.24, 1]

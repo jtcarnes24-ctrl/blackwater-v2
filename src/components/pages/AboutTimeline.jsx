@@ -76,8 +76,8 @@ export function AboutTimeline() {
           scrollTrigger: {
             trigger: step,
             containerAnimation: slide,
-            start: 'left 80%',
-            end: 'left 45%',
+            start: 'left 95%',
+            end: 'left 65%',
             scrub: true,
           },
         })

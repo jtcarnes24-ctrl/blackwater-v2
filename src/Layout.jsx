@@ -13,21 +13,24 @@ import { useSmoothScroll } from './lib/useSmoothScroll'
  * build would put a curtain between the visitor and the content they just
  * clicked through to.
  */
-export function Layout({ children, showPreloader = false, dark = false }) {
+// Dec 16 2026 (Jack): every page is black, no white sections. `dark` is kept
+// so old call sites still read, but it no longer switches anything.
+export function Layout({ children, showPreloader = false }) {
+  const dark = true
   useSmoothScroll()
   // A dark page has to be dark all the way down, or the header's
   // surface sampling can catch the white body between sections.
   useEffect(() => {
     if (!dark) return
     const prev = document.body.style.background
-    document.body.style.background = '#080808'
+    document.body.style.background = '#000'
     return () => { document.body.style.background = prev }
   }, [dark])
   return (
     <ApplyProvider>
       {showPreloader && <Preloader />}
       <Nav />
-      <main style={{ background: dark ? '#080808' : '#ffffff' }}>{children}</main>
+      <main style={{ background: '#000', color: '#fff' }}>{children}</main>
       <Footer />
     </ApplyProvider>
   )

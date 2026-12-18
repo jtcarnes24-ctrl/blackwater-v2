@@ -79,7 +79,7 @@ export function ServicesGrid({
         show(e.target, cells.indexOf(e.target))
         io.unobserve(e.target)
       })
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 })
+    }, { rootMargin: '0px 0px 8% 0px', threshold: 0 })
     cells.forEach((c) => io.observe(c))
 
     // Anything already in view or scrolled past reveals immediately.

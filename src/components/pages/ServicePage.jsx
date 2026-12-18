@@ -16,14 +16,14 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
       <style>{`
         .svc-wrap { max-width: 1100px; margin: 0 auto; padding: clamp(7rem,12vw,10rem) clamp(1.5rem,5vw,4rem) clamp(4rem,8vw,6rem); }
         .svc-wrap.has-hero { padding-top: clamp(3.5rem,7vw,5.5rem); }
-        .svc-eyebrow { font-family:'Space Grotesk',sans-serif; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:#5b6675; font-weight:600; margin:0 0 1rem; }
-        .svc-h1 { font-family:'Inter', system-ui, sans-serif; font-size:clamp(2.4rem,6vw,4.6rem); font-weight:800; line-height:1.02; letter-spacing:-.03em; color:#080808; text-transform:uppercase; margin:0 0 1.5rem; }
-        .svc-intro { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.05rem,1.7vw,1.3rem); line-height:1.6; color:rgba(8,8,8,.72); max-width:62ch; margin:0 0 2.5rem; }
-        .svc-body h2 { font-family:'Inter', system-ui, sans-serif; font-size:clamp(1.5rem,3vw,2.2rem); font-weight:700; letter-spacing:-.02em; color:#080808; text-transform:uppercase; margin:3.5rem 0 1rem; }
-        .svc-body p { font-family:'Space Grotesk',sans-serif; font-size:1.02rem; line-height:1.75; color:rgba(8,8,8,.75); max-width:70ch; margin:0 0 1.1rem; }
-        .svc-body li { font-family:'Space Grotesk',sans-serif; font-size:1.02rem; line-height:1.7; color:rgba(8,8,8,.75); margin-bottom:.6rem; max-width:70ch; }
+        .svc-eyebrow { font-family:'Space Grotesk',sans-serif; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.55); font-weight:600; margin:0 0 1rem; }
+        .svc-h1 { font-family:'Inter', system-ui, sans-serif; font-size:clamp(2.4rem,6vw,4.6rem); font-weight:800; line-height:1.02; letter-spacing:-.03em; color:#fff; text-transform:uppercase; margin:0 0 1.5rem; }
+        .svc-intro { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.05rem,1.7vw,1.3rem); line-height:1.6; color:rgba(255,255,255,.72); max-width:62ch; margin:0 0 2.5rem; }
+        .svc-body h2 { font-family:'Inter', system-ui, sans-serif; font-size:clamp(1.5rem,3vw,2.2rem); font-weight:700; letter-spacing:-.02em; color:#fff; text-transform:uppercase; margin:3.5rem 0 1rem; }
+        .svc-body p { font-family:'Space Grotesk',sans-serif; font-size:1.02rem; line-height:1.75; color:rgba(255,255,255,.72); max-width:70ch; margin:0 0 1.1rem; }
+        .svc-body li { font-family:'Space Grotesk',sans-serif; font-size:1.02rem; line-height:1.7; color:rgba(255,255,255,.72); margin-bottom:.6rem; max-width:70ch; }
         .svc-body ul { padding-left:1.15rem; margin:0 0 1.5rem; }
-        .svc-cta { margin-top:4rem; padding:clamp(2rem,4vw,3rem); border:1px solid rgba(8,8,8,.12); border-radius:18px; background:#f7f8f9; }
+        .svc-cta { margin-top:4rem; padding:clamp(2rem,4vw,3rem); border:1px solid rgba(255,255,255,.38); border-radius:18px; background:#000; }
         .svc-cta h2 { margin-top:0 !important; }
 
         /* Recent work. Cards show the site itself rather than its address:
@@ -43,7 +43,7 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
         }
         .svc-work-card { display:block; text-decoration:none; color:inherit; }
         .svc-work-shot { position:relative; overflow:hidden; border-radius:14px;
-                         border:1px solid rgba(8,8,8,.1); background:#eceef0;
+                         border:1px solid rgba(255,255,255,.16); background:#111;
                          aspect-ratio:8/5; }
         .svc-work-shot img { width:100%; height:100%; object-fit:cover; display:block;
                              transition:transform .5s cubic-bezier(.22,1,.36,1); }
@@ -51,17 +51,17 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
         .svc-work-meta { display:flex; align-items:center; justify-content:space-between;
                          gap:1rem; margin-top:.9rem; }
         .svc-work-name { font-family:'Space Grotesk',sans-serif; font-size:.95rem; font-weight:600;
-                         color:#080808; margin:0; }
+                         color:#fff; margin:0; }
         .svc-work-kind { font-family:'Space Grotesk',sans-serif; font-size:.68rem; font-weight:600;
-                         letter-spacing:.16em; text-transform:uppercase; color:#5b6675;
+                         letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.55);
                          margin:.2rem 0 0; }
         .svc-work-go { flex:none; width:34px; height:34px; border-radius:50%;
-                       border:1px solid rgba(8,8,8,.18); display:flex; align-items:center;
-                       justify-content:center; font-size:.9rem; color:#080808;
+                       border:1px solid rgba(255,255,255,.4); display:flex; align-items:center;
+                       justify-content:center; font-size:.9rem; color:#fff;
                        transition:background .3s ease, border-color .3s ease, transform .3s cubic-bezier(.22,1,.36,1); }
-        .svc-work-card:hover .svc-work-go { background:#080808; border-color:#080808;
-                                            color:#fff; transform:translate(3px,-3px); }
-        .svc-work-card:focus-visible .svc-work-shot { outline:2px solid #080808; outline-offset:3px; }
+        .svc-work-card:hover .svc-work-go { background:#fff; border-color:#fff;
+                                            color:#000; transform:translate(3px,-3px); }
+        .svc-work-card:focus-visible .svc-work-shot { outline:2px solid #fff; outline-offset:3px; }
         @media (prefers-reduced-motion: reduce){
           .svc-work-shot img, .svc-work-go { transition:none; }
           .svc-work-card:hover .svc-work-shot img { transform:none; }
@@ -125,7 +125,7 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
               <h2>Common questions</h2>
               {faqs.map((f) => (
                 <div key={f.q}>
-                  <p style={{ fontWeight: 700, color: '#080808', marginBottom: '.35rem' }}>{f.q}</p>
+                  <p style={{ fontWeight: 700, color: '#fff', marginBottom: '.35rem' }}>{f.q}</p>
                   <p>{f.a}</p>
                 </div>
               ))}
@@ -138,7 +138,7 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
               Apply and we'll tell you honestly if we're the right fit, and what
               we'd do first.
             </p>
-            <LiquidButton onClick={openApply} variant="light">Apply Now →</LiquidButton>
+            <LiquidButton onClick={openApply}>Apply Now →</LiquidButton>
           </div>
         </div>
       </div>
