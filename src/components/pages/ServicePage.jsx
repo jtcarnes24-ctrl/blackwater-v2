@@ -43,7 +43,7 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
         }
         .svc-work-card { display:block; text-decoration:none; color:inherit; }
         .svc-work-shot { position:relative; overflow:hidden; border-radius:14px;
-                         border:1px solid rgba(255,255,255,.16); background:#111;
+                         border:1px solid rgba(255,255,255,.16); background:#000;
                          aspect-ratio:8/5; }
         .svc-work-shot img { width:100%; height:100%; object-fit:cover; display:block;
                              transition:transform .5s cubic-bezier(.22,1,.36,1); }

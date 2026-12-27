@@ -13,11 +13,11 @@ import { useRef } from 'react'
  */
 
 const VARIANTS = {
-  dark:  { color: '#080808', background: '#ffffff', borderColor: '#ffffff',
+  dark:  { color: '#000000', background: '#ffffff', borderColor: '#ffffff',
            hoverBackground: '#dadedf', hoverBorder: '#dadedf' },
   light: { color: '#ffffff', background: '#141414', borderColor: '#141414',
-           hoverBackground: '#080808', hoverBorder: '#080808' },
-  solid: { color: '#080808', background: '#ffffff', borderColor: '#ffffff',
+           hoverBackground: '#000000', hoverBorder: '#000000' },
+  solid: { color: '#000000', background: '#ffffff', borderColor: '#ffffff',
            hoverBackground: '#dadedf', hoverBorder: '#dadedf' },
 }
 

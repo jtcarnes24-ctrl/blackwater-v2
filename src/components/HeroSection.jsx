@@ -158,7 +158,7 @@ export function HeroSection() {
       const i = Math.floor(f), t = f - i
       const a = nearest(i)
       drawnExact = a === frames[i]
-      if (!a) { ctx.fillStyle = '#080808'; ctx.fillRect(0, 0, cw, ch); return }
+      if (!a) { ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, cw, ch); return }
       cover(a, 1)
       const b = frames[i + 1]
       if (b && t > 0.01) cover(b, t)
@@ -358,8 +358,8 @@ export function HeroSection() {
   return (
     <section ref={ref} className="hero-run" aria-label="BlackWater Marketing">
       <style>{`
-        .hero-run { position:relative; height:780svh; background:#080808; }
-        .hero-stage { position:sticky; top:0; height:100svh; overflow:hidden; background:#080808; }
+        .hero-run { position:relative; height:780svh; background:#000000; }
+        .hero-stage { position:sticky; top:0; height:100svh; overflow:hidden; background:#000000; }
         .hero-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; will-change:transform; }
         /* Keeps white type readable over the white rock: darker at the very
            top and bottom, clear through the middle of the scene. */
@@ -405,7 +405,7 @@ export function HeroSection() {
         .sd-layer { position:absolute; inset:0; will-change:transform; pointer-events:none; }
         .sd-layer a, .sd-layer button { pointer-events:auto; }
         .hx-fade { position:absolute; left:0; right:0; bottom:0; height:35%; pointer-events:none; opacity:0;
-          background:linear-gradient(to bottom, rgba(8,8,8,0) 0%, #080808 100%); }
+          background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000000 100%); }
         .sd p { margin:0; }
         .hx-fg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; opacity:0;
           will-change:transform, opacity; }

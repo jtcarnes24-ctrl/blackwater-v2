@@ -102,7 +102,7 @@ export function ServicesGrid({
   }, [limit])
 
   return (
-    <section ref={rootRef} id="services" aria-label="What we do" style={{ background: '#080808' }}>
+    <section ref={rootRef} id="services" aria-label="What we do" style={{ background: '#000000' }}>
       <style>{`
         .sg-wrap { max-width:1240px; margin:0 auto; padding: clamp(7rem,12vw,10rem) clamp(1.5rem,5vw,4rem) clamp(6rem,10vw,9rem); }
 

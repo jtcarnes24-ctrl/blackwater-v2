@@ -4,6 +4,7 @@
 // on a slider card, so a value like "4.2" can still place the knob sensibly.
 
 import * as React from 'react'
+import { makePacer } from '../../lib/pacer'
 
 const DEFAULT_FONT =
   '"Inter", "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial, sans-serif'
@@ -794,6 +795,25 @@ function usePrefersReducedMotion() {
 
 const mod = (a, n) => ((a % n) + n) % n
 
+function paintOne(card, w, font) {
+  const cv = document.createElement('canvas')
+  cv.width = w
+  cv.height = Math.round((w * CH) / CW)
+  paintCard(cv, card, font)
+  return cv
+}
+
+/* Canvas size in real pixels and the card texture width that suits it. 1.5x at
+   most (was 2x on desktop): the lens shader is heavy, and nothing looks softer
+   on a moving, blurred-edge effect. */
+function sizeFor(el) {
+  const r = el.getBoundingClientRect()
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+  const w = Math.max(2, Math.round(r.width * dpr))
+  const h = Math.max(2, Math.round(r.height * dpr))
+  return { w, h, tex: Math.min(1024, Math.max(256, Math.round(CW * Math.min(w / 720, h / 440) * 1.25))) }
+}
+
 export function WarpCarousel({
   cards = WARP_CAROUSEL_CARDS,
   index,
@@ -844,6 +864,9 @@ export function WarpCarousel({
   // card textures) happens until the carousel is within about a screen of
   // view, so it never lands on first load or on the hero.
   const [near, setNear] = React.useState(false)
+  // Card pictures painted ahead of time, one per free moment (Dec 27 2026):
+  // painting all four in one go froze the page for up to a quarter second.
+  const painted = React.useRef(null)
   React.useEffect(() => {
     const el = wrapRef.current
     if (!el || near) return
@@ -854,9 +877,22 @@ export function WarpCarousel({
     let timer = 0
     let idleId = 0
     const whenStill = () => {
-      const go = () => setNear(true)
-      if (window.requestIdleCallback) idleId = window.requestIdleCallback(go, { timeout: 250 })
-      else timer = setTimeout(go, 1)
+      const w = sizeFor(el).tex
+      const cvs = []
+      const next = (f) => {
+        if (window.requestIdleCallback) idleId = window.requestIdleCallback(f, { timeout: 250 })
+        else timer = setTimeout(f, 16)
+      }
+      const go = () => {
+        if (cvs.length < list.length) {
+          cvs.push(paintOne(list[cvs.length], w, font))
+          next(go)
+          return
+        }
+        painted.current = { w, list, font, cvs }
+        setNear(true)
+      }
+      next(go)
     }
     const io = new IntersectionObserver((ents) => {
       if (!ents.some((e) => e.isIntersecting)) return
@@ -869,7 +905,7 @@ export function WarpCarousel({
       clearTimeout(timer)
       if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId)
     }
-  }, [near])
+  }, [near, list, font])
 
   const lastIndex = React.useRef(current)
   const request = React.useCallback((next) => {
@@ -922,13 +958,11 @@ export function WarpCarousel({
     const glowCols = list.map((c) => (glowOverride ? glowOverride : parseColor(c.glow || '#7fd0f0')))
 
     const paintAll = (w) => {
-      cardCanvases = list.map((card) => {
-        const cv = document.createElement('canvas')
-        cv.width = w
-        cv.height = Math.round((w * CH) / CW)
-        paintCard(cv, card, font)
-        return cv
-      })
+      const ready = painted.current
+      painted.current = null
+      cardCanvases = ready && ready.w === w && ready.list === list && ready.font === font
+        ? ready.cvs
+        : list.map((card) => paintOne(card, w, font))
       texW = w
       if (gls) uploadCards(gls, cardCanvases)
     }
@@ -936,19 +970,17 @@ export function WarpCarousel({
     let W = 0
     let H = 0
     let unit = 1
+    let scale = 1
+    let lastFrame = 0
+    const pace = makePacer((k) => { scale = k; resize() })
     const resize = () => {
-      const r = wrap.getBoundingClientRect()
-      // Phones draw the lens shader at 1.5x instead of 2-3x: a third to half
-      // the pixels, no visible softness on a moving, blurred-edge effect.
-      const small = window.matchMedia('(pointer: coarse), (max-width: 767px)').matches
-      const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2)
-      W = Math.max(2, Math.round(r.width * dpr))
-      H = Math.max(2, Math.round(r.height * dpr))
+      const s = sizeFor(wrap)
+      W = Math.max(2, Math.round(s.w * scale))
+      H = Math.max(2, Math.round(s.h * scale))
       if (canvas.width !== W) canvas.width = W
       if (canvas.height !== H) canvas.height = H
       unit = Math.min(W / 720, H / 440)
-      const want = Math.min(1024, Math.max(256, Math.round(CW * unit * 1.25)))
-      if (want !== texW) paintAll(want)
+      if (s.tex !== texW) paintAll(s.tex)
     }
 
     const poseSet = (P) => {
@@ -1052,6 +1084,8 @@ export function WarpCarousel({
       raf = 0
       if (disposed || !L.visible) return
       const now = performance.now() / 1000
+      if (lastFrame) pace(now - lastFrame)
+      lastFrame = now
       const p = props.current
       if (p.seconds === undefined && p.autoplay && L.mode !== 'drag' && L.mode !== 'spring' && now >= L.nextAuto) {
         L.nextAuto = Math.max(L.nextAuto + p.gap, now + p.gap * 0.5)

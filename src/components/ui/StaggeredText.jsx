@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 
-/* Staggered reveal: each word rises and unblurs a beat after the one before
+/* Staggered reveal: each word rises and fades in a beat after the one before
    it, so a heading assembles left to right instead of appearing at once.
 
    Written directly against Framer Motion, which the site already ships,
@@ -12,34 +12,13 @@ import { motion } from 'framer-motion'
    on a six-word heading reads as a gimmick and hurts screen readers. The
    whole string stays in the DOM as one accessible label. */
 
-/* The blur is dropped on phones and on any reduced-motion preference.
-   Animating filter: blur() per word forces a fresh rasterisation of that word
-   every frame; opacity and transform are composited and effectively free. The
-   reveal reads almost the same without it. */
-const CHEAP =
-  typeof window !== 'undefined' &&
-  window.matchMedia(
-    '(hover: none), (max-width: 860px), (prefers-reduced-motion: reduce)'
-  ).matches
-
-const wordVariants = CHEAP
-  ? {
-      hidden: { opacity: 0, y: '0.42em' },
-      show: {
-        opacity: 1,
-        y: '0em',
-        transition: { duration: 0.62, ease: [0.25, 0.46, 0.45, 0.94] },
-      },
-    }
-  : {
-      hidden: { opacity: 0, y: '0.42em', filter: 'blur(7px)' },
-      show: {
-        opacity: 1,
-        y: '0em',
-        filter: 'blur(0px)',
-        transition: { duration: 0.62, ease: [0.25, 0.46, 0.45, 0.94] },
-      },
-    }
+/* No blur on the words (Dec 27 2026, on every device): animating a blur
+   redraws each word every frame, while opacity and transform are nearly free.
+   The reveal reads almost the same without it. */
+const wordVariants = {
+  hidden: { opacity: 0, y: '0.42em' },
+  show: { opacity: 1, y: '0em', transition: { duration: 0.62, ease: [0.25, 0.46, 0.45, 0.94] } },
+}
 
 export function StaggeredText({
   text,
@@ -78,7 +57,7 @@ export function StaggeredText({
             key={i}
             style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'bottom' }}
           >
-            <motion.span variants={wordVariants} style={{ display: 'inline-block', willChange: 'transform, filter, opacity' }}>
+            <motion.span variants={wordVariants} style={{ display: 'inline-block', willChange: 'transform, opacity' }}>
               {emph && word.toLowerCase() === String(emph).toLowerCase()
                 ? <span className="emph">{word.toLowerCase()}</span>
                 : word}

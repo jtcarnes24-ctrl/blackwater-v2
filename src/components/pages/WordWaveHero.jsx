@@ -103,10 +103,10 @@ export function WordWaveHero() {
   return (
     <section ref={rootRef} className="wwh" aria-labelledby="wwh-title">
       <style>{`
-        .wwh { position:relative; height:260svh; background:#080808; }
-        .wwh-stage { position:sticky; top:0; height:100svh; overflow:hidden; background:#080808; isolation:isolate; }
+        .wwh { position:relative; height:260svh; background:#000000; }
+        .wwh-stage { position:sticky; top:0; height:100svh; overflow:hidden; background:#000000; isolation:isolate; }
         .wwh-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-        .wwh-mask { position:absolute; inset:0; background:#080808; mix-blend-mode:multiply;
+        .wwh-mask { position:absolute; inset:0; background:#000000; mix-blend-mode:multiply;
                     display:flex; align-items:center; justify-content:center; }
         .wwh-word { font-family:'Syne',sans-serif; font-weight:800; text-transform:uppercase; color:#fff;
                     font-size:min(15.4vw, 34svh); line-height:.86; letter-spacing:-.045em; margin:0;
@@ -120,7 +120,7 @@ export function WordWaveHero() {
         .wwh-cue { position:absolute; right:clamp(1.5rem,5vw,4rem); bottom:clamp(1.5rem,5vh,3rem); margin:0;
                    font-family:'Space Grotesk',sans-serif; font-size:.62rem; font-weight:600; letter-spacing:.28em;
                    text-transform:uppercase; color:rgba(255,255,255,.55); }
-        .wwh-fade { position:absolute; inset:0; background:#080808; opacity:0; pointer-events:none; }
+        .wwh-fade { position:absolute; inset:0; background:#000000; opacity:0; pointer-events:none; }
         .wwh-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
         @media (max-width:767px) {
           .wwh { height:230svh; }

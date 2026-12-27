@@ -92,7 +92,7 @@ const SR = { position: 'absolute', margin: 0, width: 1, height: 1, overflow: 'hi
 
 const CSS = `
 .ph { --ph-pad:clamp(1.25rem,2.8vw,2.5rem); --ph-size:min(12.5vw, 22vh);
-      position:relative; height:100svh; min-height:560px; max-height:1100px; overflow:hidden; background:#080808; color:#fff;
+      position:relative; height:100svh; min-height:560px; max-height:1100px; overflow:hidden; background:#000000; color:#fff;
       display:grid; place-items:center; font-family:'Space Grotesk',sans-serif; }
 .ph p, .ph ul { margin:0; }
 .ph ul { list-style:none; padding:0; }

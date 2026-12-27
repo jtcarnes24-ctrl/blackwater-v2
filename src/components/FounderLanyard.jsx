@@ -186,7 +186,7 @@ export function FounderLanyard() {
   return (
     <section ref={ref} id="founder" className="fl" aria-labelledby="fl-title">
       <style>{`
-        .fl { background:#080808; color:#fff; position:relative; overflow:hidden;
+        .fl { background:#000000; color:#fff; position:relative; overflow:hidden;
               display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center;
               min-height:100svh; padding:0 clamp(1.5rem,6vw,6rem); gap:clamp(1rem,4vw,4rem); }
         .fl-copy { max-width:56ch; padding:clamp(5rem,10vw,8rem) 0; }

@@ -235,7 +235,7 @@ export function ProofSection() {
   return (
     <section ref={sectionRef} className="pm" aria-labelledby="pm-title">
       <style>{`
-        .pm { background:#080808; color:#fff; position:relative; height:320svh; }
+        .pm { background:#000000; color:#fff; position:relative; height:320svh; }
         .pm-stage { position:sticky; top:0; height:100svh; overflow:hidden; }
         .pm-ring { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
         .pm-card { position:absolute; transform-style:preserve-3d; perspective:1000px; cursor:pointer; will-change:transform; }

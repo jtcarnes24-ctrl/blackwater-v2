@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 /* Founder section (Dec 14 2026), modelled on Jack's "portfolio hero"
    reference: the full name stacked huge in white, an oval photo sitting
-   over the middle of it, and one line underneath. Letters and words blur
+   over the middle of it, and one line underneath. Letters and words fade
    in once when the section scrolls into view.
 
    Differences from the reference, on purpose:
@@ -39,9 +39,9 @@ export function FounderName() {
         .fn-name { position:relative; margin:0; text-align:center; font-family:'Inter', system-ui, sans-serif; font-weight:600;
                    font-size:clamp(4.4rem, 23vw, 13.1rem); line-height:.75; letter-spacing:-.06em; text-transform:uppercase; }
         .fn-row { display:block; white-space:nowrap; }
-        .fn-ch { display:inline-block; opacity:0; filter:blur(10px); transform:translateY(-20px);
-                 transition:opacity .5s ease-out, filter .5s ease-out, transform .5s ease-out; transition-delay:var(--d); }
-        .fn.is-on .fn-ch { opacity:1; filter:blur(0); transform:none; }
+        .fn-ch { display:inline-block; opacity:0; transform:translateY(-20px);
+                 transition:opacity .5s ease-out, transform .5s ease-out; transition-delay:var(--d); }
+        .fn.is-on .fn-ch { opacity:1; transform:none; }
         /* Pill frame (rounded-full on a tall box), same proportions as the reference
            (129 x 218 at a 210px name). The photo file is pre-composited on the
            frame's #141414 with a soft oval fade, so its own cut edges never show. */
@@ -55,11 +55,11 @@ export function FounderName() {
                    font-family:'Space Grotesk', sans-serif; font-size:clamp(.95rem,1.5vw,1.35rem); line-height:1.5; text-align:center;
                    color:#737373; transition:color .3s ease; }
         .fn-line:hover { color:#fff; }
-        .fn-w { display:inline-block; white-space:pre; opacity:0; filter:blur(10px); transform:translateY(-20px);
-                transition:opacity .5s ease-out, filter .5s ease-out, transform .5s ease-out; transition-delay:var(--d); }
-        .fn.is-on .fn-w { opacity:1; filter:blur(0); transform:none; }
+        .fn-w { display:inline-block; white-space:pre; opacity:0; transform:translateY(-20px);
+                transition:opacity .5s ease-out, transform .5s ease-out; transition-delay:var(--d); }
+        .fn.is-on .fn-w { opacity:1; transform:none; }
         @media (prefers-reduced-motion: reduce) {
-          .fn-ch, .fn-w, .fn-photo { transition:none; opacity:1; filter:none; transform:none; }
+          .fn-ch, .fn-w, .fn-photo { transition:none; opacity:1; transform:none; }
         }
       `}</style>
 

@@ -37,7 +37,7 @@ const GROUPS = [
 export function Footer() {
   const { openApply } = useApply()
   return (
-    <footer style={{ background: '#080808', color: '#fff', padding: 'clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem) 2.5rem' }}>
+    <footer style={{ background: '#000000', color: '#fff', padding: 'clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem) 2.5rem' }}>
       <style>{`
         .ft-grid { max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap; gap:clamp(2rem,6vw,5rem); }
         .ft-col h3 { font-family:'Space Grotesk',sans-serif; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.5); font-weight:600; margin:0 0 1rem; }
@@ -82,7 +82,7 @@ export function Footer() {
         .ft-sharp { clip-path:inset(0 0 26% 0); }
         .ft-frost { filter:blur(24px); clip-path:inset(74% -200px -400px -200px); }
         .ft-glass { position:absolute; left:0; right:0; bottom:0; top:calc(var(--mw) * 1114 / 1200 * .74); z-index:1;
-          background:rgba(255,255,255,.03); border-top:1px solid rgba(255,255,255,.07); }
+          border-top:1px solid rgba(255,255,255,.07); }
       `}</style>
 
       <div className="ft-grid">

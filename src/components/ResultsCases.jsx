@@ -136,18 +136,18 @@ export function ResultsCases() {
 }
 
 const CSS = `
-.rc { background:#080808; color:#fff; padding:clamp(5rem,10vw,8rem) clamp(1.25rem,5vw,4rem); }
+.rc { background:#000000; color:#fff; padding:clamp(5rem,10vw,8rem) clamp(1.25rem,5vw,4rem); }
 .rc-wrap { max-width:1240px; margin:0 auto; }
 .rc-h { margin:0 0 clamp(1.25rem,2.5vw,2rem); font-family:'Inter',system-ui,sans-serif; font-weight:500; text-transform:uppercase;
         font-size:clamp(2.6rem,6.4vw,5.6rem); line-height:.95; letter-spacing:-.04em; }
 .rc-row { display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; margin-bottom:clamp(2rem,4vw,3rem); }
 .rc-lede { margin:0; max-width:50ch; font-family:'Space Grotesk',sans-serif; font-size:clamp(.88rem,1vw,.98rem); line-height:1.6; color:rgba(255,255,255,.68); }
 .rc-more { display:inline-flex; align-items:center; gap:.35rem; flex-shrink:0; border:0; padding:0; background:none; cursor:pointer; }
-.rc-pill { display:inline-flex; align-items:center; height:2.6rem; padding:0 1.6rem; border-radius:999px; background:#fff; color:#080808;
+.rc-pill { display:inline-flex; align-items:center; height:2.6rem; padding:0 1.6rem; border-radius:999px; background:#fff; color:#000000;
            font-family:'Space Grotesk',sans-serif; font-size:.85rem; font-weight:500; transition:background .2s; }
 .rc-circle { display:grid; place-items:center; width:2.6rem; height:2.6rem; border-radius:50%; border:1px solid rgba(255,255,255,.55); color:#fff;
              font-size:1rem; transition:background .2s, color .2s, transform .3s cubic-bezier(.22,1,.36,1); }
-@media (hover:hover) { .rc-more:hover .rc-circle { background:#fff; color:#080808; transform:rotate(-45deg); } .rc-more:hover .rc-pill { background:#e4e4e4; } }
+@media (hover:hover) { .rc-more:hover .rc-circle { background:#fff; color:#000000; transform:rotate(-45deg); } .rc-more:hover .rc-pill { background:#e4e4e4; } }
 .rc-more:focus-visible { outline:2px solid #fff; outline-offset:4px; border-radius:999px; }
 
 .rc-grid { display:grid; gap:clamp(.75rem,1.2vw,1rem); grid-template-columns:1.3fr 1fr 1fr;
@@ -159,17 +159,17 @@ const CSS = `
 .rc-box { display:flex; flex-direction:column; gap:1.1rem; min-width:0; padding:clamp(1rem,1.5vw,1.4rem);
           border:1px solid rgba(255,255,255,.38); border-radius:16px; transition:border-color .25s; }
 @media (hover:hover) { .rc-box:hover { border-color:#fff; } }
-.rc-c { background:#fff; color:#080808; border-color:#fff; }
+.rc-c { background:#fff; color:#000000; border-color:#fff; }
 .rc-top { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-.rc-num { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#fff; color:#080808;
+.rc-num { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#fff; color:#000000;
           font:600 .7rem/1 'Inter',system-ui,sans-serif; }
-.rc-c .rc-num { background:#080808; color:#fff; }
+.rc-c .rc-num { background:#000000; color:#fff; }
 .rc-roas, .rc-tag { font:500 .64rem/1 'Inter',sans-serif; letter-spacing:.16em; text-transform:uppercase;
                     padding:.5rem .7rem; border-radius:999px; border:1px solid currentColor; opacity:.75; }
 .rc-tag { align-self:flex-start; }
 .rc-shot { display:block; width:100%; height:auto; max-height:15rem; object-fit:contain; object-position:left top;
            background:#fff; border-radius:10px; }
-.rc-c .rc-shot { box-shadow:0 0 0 1px rgba(8,8,8,.1); }
+.rc-c .rc-shot { box-shadow:0 0 0 1px rgba(0,0,0,.1); }
 .rc-shot.dark { background:#000; max-height:none; }
 .rc-b .rc-shot { max-height:12rem; }
 .rc-text { margin-top:auto; }
@@ -182,7 +182,7 @@ const CSS = `
 .rc-text dl { margin:0; display:grid; gap:.55rem; }
 .rc-text dt { font:500 .6rem/1 'Inter',sans-serif; letter-spacing:.18em; text-transform:uppercase; opacity:.5; margin-bottom:.3rem; }
 .rc-text dd { margin:0; font-family:'Space Grotesk',sans-serif; font-size:clamp(.8rem,.9vw,.86rem); line-height:1.5; color:rgba(255,255,255,.72); }
-.rc-c .rc-text dd { color:rgba(8,8,8,.72); }
+.rc-c .rc-text dd { color:rgba(0,0,0,.72); }
 .rc-sub { margin:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,2vw,1.5rem); font:500 .7rem/1 'Inter',sans-serif;
           letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.55); }
 .rc-grid-more { display:grid; gap:clamp(.75rem,1.2vw,1rem); grid-template-columns:repeat(3, 1fr); }

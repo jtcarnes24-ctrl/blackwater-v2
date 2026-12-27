@@ -85,18 +85,18 @@ export function ServicesSection() {
 }
 
 const CSS = `
-.sb { background:#080808; color:#fff; padding:clamp(5rem,10vw,8rem) clamp(1.25rem,5vw,4rem); }
+.sb { background:#000000; color:#fff; padding:clamp(5rem,10vw,8rem) clamp(1.25rem,5vw,4rem); }
 .sb-wrap { max-width:1240px; margin:0 auto; }
 .sb-h { margin:0 0 clamp(1.25rem,2.5vw,2rem); font-family:'Inter',system-ui,sans-serif; font-weight:500; text-transform:uppercase;
         font-size:clamp(2.6rem,6.4vw,5.6rem); line-height:.95; letter-spacing:-.04em; }
 .sb-row { display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; margin-bottom:clamp(2rem,4vw,3rem); }
 .sb-lede { margin:0; max-width:46ch; font-family:'Space Grotesk',sans-serif; font-size:clamp(.88rem,1vw,.98rem); line-height:1.6; color:rgba(255,255,255,.68); }
 .sb-more { display:inline-flex; align-items:center; gap:.35rem; text-decoration:none; flex-shrink:0; }
-.sb-pill { display:inline-flex; align-items:center; height:2.6rem; padding:0 1.6rem; border-radius:999px; background:#fff; color:#080808;
+.sb-pill { display:inline-flex; align-items:center; height:2.6rem; padding:0 1.6rem; border-radius:999px; background:#fff; color:#000000;
            font-family:'Space Grotesk',sans-serif; font-size:.85rem; font-weight:500; transition:background .2s; }
 .sb-circle { display:grid; place-items:center; width:2.6rem; height:2.6rem; border-radius:50%; border:1px solid rgba(255,255,255,.55); color:#fff;
              font-size:1rem; transition:background .2s, color .2s, transform .3s cubic-bezier(.22,1,.36,1); }
-@media (hover:hover) { .sb-more:hover .sb-circle { background:#fff; color:#080808; transform:rotate(-45deg); } .sb-more:hover .sb-pill { background:#e4e4e4; } }
+@media (hover:hover) { .sb-more:hover .sb-circle { background:#fff; color:#000000; transform:rotate(-45deg); } .sb-more:hover .sb-pill { background:#e4e4e4; } }
 .sb-more:focus-visible { outline:2px solid #fff; outline-offset:4px; border-radius:999px; }
 
 /* The reference's arrangement: left column 40%, right column split in two */
@@ -110,16 +110,16 @@ const CSS = `
           transition:border-color .25s, background .25s, transform .35s cubic-bezier(.22,1,.36,1); }
 a.sb-box:hover { border-color:#fff; background:rgba(255,255,255,.03); }
 a.sb-box:focus-visible { outline:2px solid #fff; outline-offset:3px; }
-.sb-c { background:#fff; color:#080808; border-color:#fff; }
+.sb-c { background:#fff; color:#000000; border-color:#fff; }
 a.sb-c:hover { background:#ececec; }
 .sb-chip img { display:block; width:44px; height:44px; object-fit:contain; }
 .sb-text h3 { margin:0 0 .55rem; font-family:'Inter',system-ui,sans-serif; font-weight:500; font-size:clamp(.95rem,1.2vw,1.1rem);
               text-transform:uppercase; letter-spacing:.01em; }
 .sb-text p { margin:0; max-width:44ch; font-family:'Space Grotesk',sans-serif; font-size:clamp(.8rem,.9vw,.86rem); line-height:1.55; color:rgba(255,255,255,.68); }
-.sb-c .sb-text p { color:rgba(8,8,8,.68); }
+.sb-c .sb-text p { color:rgba(0,0,0,.68); }
 .sb-go { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.55);
          font-size:1.05rem; transition:background .25s, color .25s, transform .35s cubic-bezier(.22,1,.36,1); }
-@media (hover:hover) { .sb-e:hover .sb-go { background:#fff; color:#080808; transform:rotate(-45deg); } }
+@media (hover:hover) { .sb-e:hover .sb-go { background:#fff; color:#000000; transform:rotate(-45deg); } }
 
 @media (max-width:899px) {
   .sb-row { flex-direction:column; align-items:flex-start; }

@@ -124,7 +124,7 @@ export function ResultsHero({ title, emph, sub }) {
       ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath()
       const g = ctx.createLinearGradient(0, H * 0.4, 0, H)
       g.addColorStop(0, 'rgba(10,31,68,.55)')
-      g.addColorStop(1, 'rgba(8,8,8,1)')
+      g.addColorStop(1, 'rgba(0,0,0,1)')
       ctx.fillStyle = g
       ctx.fill()
 
@@ -216,7 +216,7 @@ export function ResultsHero({ title, emph, sub }) {
   return (
     <section ref={rootRef} className="rh" aria-label={`${title} ${emph}`}>
       <style>{`
-        .rh { position:relative; height:100svh; min-height:640px; overflow:hidden; background:#080808;
+        .rh { position:relative; height:100svh; min-height:640px; overflow:hidden; background:#000000;
               touch-action:pan-y; user-select:none; -webkit-user-select:none; }
         .rh canvas { position:absolute; inset:0; display:block; }
         .rh-copy { position:relative; z-index:2; max-width:1240px; margin:0 auto; pointer-events:none;
@@ -234,7 +234,7 @@ export function ResultsHero({ title, emph, sub }) {
                  pointer-events:auto; cursor:pointer; color:#fff; will-change:transform; }
         .rh-pt.on { z-index:2; }
         .rh-dot { position:absolute; left:-6px; top:-6px; width:12px; height:12px; border-radius:50%;
-                  background:#080808; border:1.5px solid #fff; transition:background .25s ease, transform .25s ease; }
+                  background:#000000; border:1.5px solid #fff; transition:background .25s ease, transform .25s ease; }
         .rh-pt.on .rh-dot, .rh-pt:hover .rh-dot { background:#fff; transform:scale(1.25); }
         .rh-pt::after { content:''; position:absolute; left:-22px; top:-22px; width:44px; height:44px; }
         .rh-tag { position:absolute; left:0; bottom:16px; transform:translateX(-50%); white-space:nowrap;

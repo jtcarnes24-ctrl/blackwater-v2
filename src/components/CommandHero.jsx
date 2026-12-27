@@ -97,7 +97,7 @@ export function CommandHero() {
                    font-family:'Inter', system-ui, sans-serif; font-weight:500; font-size:.86rem; text-transform:uppercase; letter-spacing:.01em;
                    transition:border-color .25s, background .25s; }
         .ch-cell:hover { border-color:#fff; background:rgba(255,255,255,.06); }
-        .ch-cell.is-lit { background:#fff; color:#080808; border-color:#fff; }
+        .ch-cell.is-lit { background:#fff; color:#000000; border-color:#fff; }
         .ch-cell.is-lit:hover { background:#ececec; border-color:#ececec; }
         .ch-cell:focus-visible { outline:2px solid #fff; outline-offset:3px; }
         .ch-cell > span { display:flex; align-items:center; gap:.75rem; min-width:0; }

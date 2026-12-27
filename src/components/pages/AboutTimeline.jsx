@@ -99,7 +99,7 @@ export function AboutTimeline() {
     // shows as a hairline otherwise.
     <section ref={rootRef} className="tl" aria-labelledby="tl-title">
       <style>{`
-        .tl { position:relative; z-index:1; margin-top:-2px; background:#080808; color:#fff; height:340svh; }
+        .tl { position:relative; z-index:1; margin-top:-2px; background:#000000; color:#fff; height:340svh; }
         .tl-stage { position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center; }
         .tl-track { display:flex; align-items:center; height:min(72svh, 640px); will-change:transform;
                     padding:0 clamp(1.5rem,5vw,4rem); }

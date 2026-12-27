@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { makePacer } from '../lib/pacer'
 
 /* Results tunnel (Dec 13 2026, after the "Perspective Scroll" reference Jack
    sent). One pinned section replaces the old stat counters and the screenshot
@@ -59,7 +60,7 @@ const VH_PER_STEP = 75
 // Eased black ramp (smoothstep over 13 stops) so the seam with the hero has no visible edge.
 const ramp = (dir) => `linear-gradient(${dir}, ${Array.from({ length: 13 }, (_, i) => {
   const t = i / 12
-  return `rgba(8,8,8,${(t * t * (3 - 2 * t)).toFixed(3)}) ${(t * 100).toFixed(1)}%`
+  return `rgba(0,0,0,${(t * t * (3 - 2 * t)).toFixed(3)}) ${(t * 100).toFixed(1)}%`
 }).join(', ')})`
 
 function layout(count) {
@@ -125,7 +126,8 @@ void main() {
 }`
 
 function startScene(canvas, cards, onLost) {
-  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'high-performance' })
+  // No antialias: the shader already smooths every card edge, so it was paid for twice.
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' })
   if (!gl) return null
   const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o }
   const prog = gl.createProgram()
@@ -185,6 +187,11 @@ function startScene(canvas, cards, onLost) {
   const proj = new Float32Array(16)
 
   return {
+    // Uploads one waiting screenshot; true while more are waiting.
+    warm() {
+      if (pending.length) upload(pending.shift())
+      return pending.length > 0
+    },
     resize(w, h, dpr) {
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
@@ -251,10 +258,13 @@ export function ResultsTunnel({ heading = true, cta = null }) {
     const eB = edgeBot.current
     const root = document.documentElement
     const still = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0, last = 0, travel = 0, drift = 0, active = false
+    let frame = 0, last = 0, travel = 0, drift = 0, active = false, near = false, warmer = 0, scale = 1
     let px = 0, py = 0, cx = 0, cy = 0
     let top = 0, span = 1, h = 1, secH = 1, rampH = 1, placed = [], shown = -1, clear = false
     let scene = null
+
+    const sharpness = () => Math.min(window.devicePixelRatio || 1, 1.5) * scale
+    const pace = makePacer((s) => { scale = s; if (scene) scene.resize(st.clientWidth, h, sharpness()) })
 
     const boot = () => { scene = startScene(cv, cards, () => { scene = null }) }
 
@@ -270,12 +280,13 @@ export function ResultsTunnel({ heading = true, cta = null }) {
         const x = c.x * hs
         return { src: c.src, size: c.size, x, y: c.y, depth: c.depth, rot: inward(x, c.y) }
       })
-      if (scene) scene.resize(w, h, Math.min(window.devicePixelRatio || 1, 1.75))
+      if (scene) scene.resize(w, h, sharpness())
       schedule()
     }
 
     function render(now) {
       frame = 0
+      if (last) pace((now - last) / 1000)
       const dt = last ? clamp((now - last) / 1000, 0, 0.05) : 0
       last = now
       const calm = still.matches
@@ -316,10 +327,25 @@ export function ResultsTunnel({ heading = true, cta = null }) {
     }
     function onRestored() { boot(); measure() }
 
-    // Textures load once the section is within a screen or so; frames only run near it.
+    // Dec 27 2026: textures load once the section is within a screen, but
+    // frames only run while it is really on screen. It used to draw all 120
+    // cards behind the hero, so slow devices carried both at once.
+    const warm = () => {
+      warmer = 0
+      if (scene && near && !active) { scene.warm(); warmer = setTimeout(warm, 60) }
+    }
+    const ioNear = new IntersectionObserver(([en]) => {
+      near = en.isIntersecting
+      clearTimeout(warmer)
+      if (!near) return
+      if (!scene) { boot(); measure() }
+      warm()
+    }, { rootMargin: '100% 0px' })
+    ioNear.observe(sec)
     const io = new IntersectionObserver(([en]) => {
       active = en.isIntersecting
       if (active) {
+        clearTimeout(warmer)
         if (!scene) boot()
         last = 0
         measure()
@@ -327,8 +353,9 @@ export function ResultsTunnel({ heading = true, cta = null }) {
         cancelAnimationFrame(frame); frame = 0
         sm.style.opacity = '0'
         if (clear) { clear = false; root.classList.remove('rt-clear') }
+        if (near) warm()
       }
-    }, { rootMargin: '100% 0px' })
+    }, { rootMargin: '4% 0px' })
     io.observe(sec)
     const ro = new ResizeObserver(measure)
     ro.observe(st)
@@ -337,6 +364,8 @@ export function ResultsTunnel({ heading = true, cta = null }) {
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       cancelAnimationFrame(frame)
+      clearTimeout(warmer)
+      ioNear.disconnect()
       io.disconnect()
       ro.disconnect()
       cv.removeEventListener('webglcontextrestored', onRestored)
@@ -386,7 +415,7 @@ export function ResultsTunnel({ heading = true, cta = null }) {
 
 
       <style>{`
-        .rt { position:relative; z-index:1; background:#080808; --rt-fade:clamp(180px,30vh,320px); }
+        .rt { position:relative; z-index:1; background:#000000; --rt-fade:clamp(180px,30vh,320px); }
         .rt-seam { position:absolute; left:0; right:0; bottom:100%; height:var(--rt-fade); pointer-events:none; opacity:0;
                    background:${ramp('to bottom')}; }
         .rt-edge { position:absolute; left:0; right:0; top:0; height:var(--rt-fade); z-index:1; pointer-events:none;
@@ -400,12 +429,12 @@ export function ResultsTunnel({ heading = true, cta = null }) {
                      background:${ramp('to bottom')}; }
         /* lvh, not svh: sized to the screen with Safari's toolbar hidden, so no
            strip without cards opens up at the bottom when the toolbar slides away. */
-        .rt-stage { position:sticky; top:0; height:100vh; height:100lvh; overflow:hidden; background:#080808; }
+        .rt-stage { position:sticky; top:0; height:100vh; height:100lvh; overflow:hidden; background:#000000; }
         .rt-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; }
         html.rt-clear .hdr::before { opacity:0 !important; }
         html.rt-clear .hdr { text-shadow:0 1px 12px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5); }
         .rt-copy { position:absolute; inset:0; z-index:2; display:grid; place-items:center; pointer-events:none;
-                   background:radial-gradient(closest-side, rgba(8,8,8,.72), rgba(8,8,8,.38) 55%, transparent); }
+                   background:radial-gradient(closest-side, rgba(0,0,0,.72), rgba(0,0,0,.38) 55%, transparent); }
         .rt-slide { grid-area:1/1; text-align:center; color:#fff; opacity:0; transform:translateY(28px);
                     transition:opacity .55s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
         .rt-slide.is-past { transform:translateY(-28px); }

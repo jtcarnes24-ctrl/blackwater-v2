@@ -19,10 +19,10 @@ const faqs = [
 
 
 /* Light by default (other pages); the homepage passes `dark`, where every
-   section sits on the same #080808 with white type. */
+   section sits on the same #000000 with white type. */
 const tone = (dark) => ({
   ink: dark ? '#ffffff' : '#141414',
-  bg: dark ? '#080808' : '#ffffff',
+  bg: dark ? '#000000' : '#ffffff',
   a: (x) => (dark ? `rgba(255,255,255,${x})` : `rgba(20,20,20,${x})`),
 })
 

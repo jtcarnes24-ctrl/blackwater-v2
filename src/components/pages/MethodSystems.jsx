@@ -14,7 +14,7 @@ export function MethodSystems({ eyebrow, heading, emph, standfirst, systems, hid
   }))
 
   return (
-    <section id="method" aria-label={`${heading} ${emph}`} style={{ background: '#080808' }}>
+    <section id="method" aria-label={`${heading} ${emph}`} style={{ background: '#000000' }}>
       <style>{`
         .ms-open { min-height:86svh; display:flex; flex-direction:column; justify-content:center;
                    max-width:1240px; margin:0 auto;

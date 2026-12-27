@@ -87,7 +87,7 @@ export const SS_CSS = `.scroll-stack-scroller {
   min-height: 17rem;
   /* Same black as the page (Oct 23 2026, Jack: no white backgrounds); the
      hairline border is what keeps each card readable as it stacks. */
-  background: #080808;
+  background: #000000;
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: clamp(20px, 2.4vw, 34px);

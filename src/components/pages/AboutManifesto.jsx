@@ -96,7 +96,7 @@ export function AboutManifesto({ kicker, statement, beats }) {
   }, [])
 
   return (
-    <section ref={rootRef} aria-label="About BlackWater Marketing" style={{ background: '#080808' }}>
+    <section ref={rootRef} aria-label="About BlackWater Marketing" style={{ background: '#000000' }}>
       <style>{`
         .am-pin { position:relative; min-height:100dvh; display:flex; align-items:center;
                   padding: clamp(5rem,8vw,7rem) clamp(1.5rem,5vw,4rem); overflow:hidden; }

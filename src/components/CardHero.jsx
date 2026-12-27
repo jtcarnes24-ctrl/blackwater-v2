@@ -181,10 +181,13 @@ function CardRow({ cards }) {
         // Every card keeps its photo and numbers at full strength (Jack, Dec 27
         // 2026: no fading to empty glass); only fully off-screen ones are hidden.
         el.style.visibility = Math.abs(x) < vw / 2 + cw ? 'visible' : 'hidden'
-        // Only cards over the mark need the live blur; blurring plain black
-        // looks the same as no blur, and the blur is the costliest thing here.
+        // The mark seen through the glass: a ready-blurred copy inside each
+        // card, held still while the card slides over it (Dec 27 2026). It
+        // replaced a live backdrop blur, which was the costliest thing on the
+        // page and came out differently from one device to the next.
         const frost = Math.abs(x) < cw * 1.3
         if (el._frost !== frost) { el._frost = frost; el.classList.toggle('is-frost', frost) }
+        if (frost) el.firstChild.style.transform = `translate3d(${-x}px, ${-lift}px, 0)`
       }
     }
     const tick = (t) => {
@@ -212,6 +215,7 @@ function CardRow({ cards }) {
       const c = cards[i % cards.length]
       items.push(
         <div key={i} ref={(el) => { cardRefs.current[i] = el }} className="kh-card" style={{ width: geo.w }}>
+          <i className="kh-ghost" aria-hidden="true" />
           <img className="kh-ph" src={srcs[i % cards.length].photo} alt="" draggable="false" />
           <img className="kh-ui" src={srcs[i % cards.length].ui} alt={`${c.label}: ${c.value}`} draggable="false" />
         </div>,
@@ -284,14 +288,19 @@ export function CardHero() {
                    aspect-ratio:1200 / 1114; transform:translateX(-50%); background:#fff; z-index:0;
                    -webkit-mask:url(/brand/mark-bold.webp) center / contain no-repeat; mask:url(/brand/mark-bold.webp) center / contain no-repeat; }
         .kh-track { position:absolute; inset:0; z-index:1; }
-        /* Frosted glass: see-through, blurs what is behind it, bright hairline edge. */
+        /* Frosted glass: bright hairline edge, and the mark showing softly through. */
         .kh-card { position:absolute; left:50%; top:0; aspect-ratio:256 / 320; border-radius:calc(var(--cw) * .07); overflow:hidden;
-                   background:linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.08) 50%, rgba(255,255,255,.05));
+                   background:linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.08) 50%, rgba(255,255,255,.05)) #000;
                    border:1px solid rgba(255,255,255,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 24px 60px rgba(0,0,0,.5);
                    will-change:transform; }
-.kh-card.is-frost { -webkit-backdrop-filter:blur(26px) saturate(120%); backdrop-filter:blur(26px) saturate(120%); }
+        /* mark-frost.webp is Jack's mark-bold.webp, blurred, with a 90px margin
+           around a 600px wide mark. These offsets line it up with .kh-mark. */
+        .kh-ghost { display:none; position:absolute; left:calc(var(--cw) * -.2142); top:calc(var(--cw) * -.9298);
+                    width:calc(var(--cw) * 1.4283); height:calc(var(--cw) * 1.3496);
+                    background:url(/brand/mark-frost.webp) center / 100% 100% no-repeat; will-change:transform; opacity:.85; }
+        .kh-card.is-frost .kh-ghost { display:block; }
         .kh-card img { position:absolute; inset:0; display:block; width:100%; height:100%; user-select:none; }
-        .kh-ph { opacity:.5; }
+        .kh-ph { opacity:.4; }
         @media (prefers-reduced-motion: no-preference) {
           .kh [data-in] { opacity:0; transform:translateY(14px); animation:khIn .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--d, 0) * 1s + .15s); }
           .kh-row { animation:khRise 1.6s cubic-bezier(.2,.7,.2,1) .45s both; }

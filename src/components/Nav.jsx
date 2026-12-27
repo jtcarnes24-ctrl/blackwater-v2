@@ -81,7 +81,7 @@ export function Nav() {
                color:#fff; transition:color .35s ease; }
         .hdr[data-tone='on-light'] { color:#141414; }
         .hdr::before { content:''; position:absolute; inset:0 0 -28px; z-index:-1; pointer-events:none;
-               background:linear-gradient(rgba(8,8,8,.88) 55%, rgba(8,8,8,0)); opacity:0; transition:opacity .35s ease; }
+               background:linear-gradient(rgba(0,0,0,.88) 55%, rgba(0,0,0,0)); opacity:0; transition:opacity .35s ease; }
         .hdr[data-tone='on-light']::before { background:linear-gradient(rgba(250,250,250,.92) 55%, rgba(250,250,250,0)); }
         .hdr.is-scrolled::before { opacity:1; }
         /* Over the homepage video the footage is dark already; no fade. */
