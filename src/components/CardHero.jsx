@@ -175,17 +175,16 @@ function CardRow({ cards }) {
         if (!el) continue
         const x = mod(i * pitch - off + L / 2, L) - L / 2
         const slot = x / pitch
-        const d = Math.abs(x) / (vw / 2)
-        const show = d < 0.46 ? 1 : Math.max(0, 1 - (d - 0.46) / 0.3)
         const rot = Math.max(-22, Math.min(22, -slot * 7))
         const lift = -Math.pow(Math.abs(slot), 1.3) * cw * 0.03
         el.style.transform = `translateX(${x - cw / 2}px) translateY(${lift}px) perspective(1400px) rotateY(${rot}deg)`
-        el.style.visibility = d < 1.2 ? 'visible' : 'hidden'
+        // Every card keeps its photo and numbers at full strength (Jack, Dec 27
+        // 2026: no fading to empty glass); only fully off-screen ones are hidden.
+        el.style.visibility = Math.abs(x) < vw / 2 + cw ? 'visible' : 'hidden'
         // Only cards over the mark need the live blur; blurring plain black
         // looks the same as no blur, and the blur is the costliest thing here.
         const frost = Math.abs(x) < cw * 1.3
         if (el._frost !== frost) { el._frost = frost; el.classList.toggle('is-frost', frost) }
-        el.style.setProperty('--show', show.toFixed(3))
       }
     }
     const tick = (t) => {
@@ -289,11 +288,10 @@ export function CardHero() {
         .kh-card { position:absolute; left:50%; top:0; aspect-ratio:256 / 320; border-radius:calc(var(--cw) * .07); overflow:hidden;
                    background:linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.08) 50%, rgba(255,255,255,.05));
                    border:1px solid rgba(255,255,255,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 24px 60px rgba(0,0,0,.5);
-                   --show:1; will-change:transform; }
+                   will-change:transform; }
 .kh-card.is-frost { -webkit-backdrop-filter:blur(26px) saturate(120%); backdrop-filter:blur(26px) saturate(120%); }
         .kh-card img { position:absolute; inset:0; display:block; width:100%; height:100%; user-select:none; }
-        .kh-ph { opacity:calc(var(--show) * .5); }
-        .kh-ui { opacity:var(--show); }
+        .kh-ph { opacity:.5; }
         @media (prefers-reduced-motion: no-preference) {
           .kh [data-in] { opacity:0; transform:translateY(14px); animation:khIn .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--d, 0) * 1s + .15s); }
           .kh-row { animation:khRise 1.6s cubic-bezier(.2,.7,.2,1) .45s both; }

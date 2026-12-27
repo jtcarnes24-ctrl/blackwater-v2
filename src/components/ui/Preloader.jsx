@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { BrandMark } from './BrandMark'
 
 /* Intro curtain, modelled on cyphercapital.com (Jack's pick, Oct 23 2026).
@@ -24,7 +25,7 @@ const T = { in: 150, open: 1400, reveal: 2250, fly: 2350, done: 3350 }
 // Read once, as the page loads: the hero removes the #hero from the address
 // as soon as it has used it, so a later read (React re-running effects) misses it.
 const FROM_LOGO = typeof window !== 'undefined' && window.location.hash === '#hero'
-const GLASS_WAIT = 900     // ms to get the glass ready before falling back
+const GLASS_WAIT = 1600    // ms to get the glass ready before falling back
 const G = { open: 450, swap: 80, fly: 120, done: 1100 }
 
 export function Preloader() {
@@ -33,7 +34,6 @@ export function Preloader() {
   const [glass, setGlass] = useState(false)
   const markRef = useRef(null)
   const canvasRef = useRef(null)
-  const rowRef = useRef(null)
 
   useEffect(() => {
     const html = document.documentElement
@@ -92,8 +92,8 @@ export function Preloader() {
       finish(T.reveal)
     }
 
-    let player = null, settled = false
-    const fallback = () => { if (settled) return; settled = true; classic() }
+    let player = null, settled = false, dead = false
+    const fallback = () => { if (settled || dead) return; settled = true; classic() }
     const lean = window.matchMedia('(prefers-reduced-transparency: reduce)').matches
     const gl2 = !lean && !!document.createElement('canvas').getContext('webgl2')
     if (!gl2) classic()
@@ -102,43 +102,46 @@ export function Preloader() {
       Promise.all([import('./glass/glassReveal'), new Promise((r) => requestAnimationFrame(r))])
         .then(([mod]) => mod.prepareGlassLogo().then((logo) => [mod, logo]))
         .then(([mod, logo]) => {
-          if (settled) return
+          if (settled || dead) return
           settled = true
-          setGlass(true)
-          // Let React render the canvas, then play.
-          requestAnimationFrame(() => {
-            const canvas = canvasRef.current, row = rowRef.current
-            if (!canvas || !row) { classic(); return }
-            // Phones get more margin round the tile so the drop's shadow is not clipped.
-            const tile = canvas.clientWidth / (window.innerWidth < 600 ? 1.75 : 1.35)
-            try {
-              player = mod.playGlass(canvas, logo, {
-                tileCss: tile,
-                maxDpr: window.matchMedia('(hover: none)').matches ? 1.5 : 2,
-                onDone: (box) => {
-                  // The real mark takes the bare logo's exact place, then flies.
-                  const mark = markRef.current
-                  if (mark && box) {
-                    const c = canvas.getBoundingClientRect(), m = mark.getBoundingClientRect()
-                    const s = box.height / m.height
-                    const dx = c.left + box.left + box.width / 2 - (m.left + m.width / 2)
-                    const dy = c.top + box.top + box.height / 2 - (m.top + m.height / 2)
-                    mark.style.transition = 'none'
-                    mark.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`
-                    void mark.offsetWidth
-                    mark.style.transition = ''
-                  }
-                  setPhase((p) => p + ' handoff')
-                  finish(G.swap)
-                },
-              })
-              at(G.open, () => setPhase('in open'))
-            } catch { classic() }
-          })
+          // Put the canvas on the page now, not on React's next pass. Waiting a
+          // frame for it was a race: when the canvas came late, the loader gave
+          // up while still in glass mode, which hides the mark, so the logo
+          // never showed (fixed Dec 27 2026).
+          flushSync(() => setGlass(true))
+          const canvas = canvasRef.current
+          const spinInstead = () => { flushSync(() => setGlass(false)); classic() }
+          if (!canvas) { spinInstead(); return }
+          // Phones get more margin round the tile so the drop's shadow is not clipped.
+          const tile = canvas.clientWidth / (window.innerWidth < 600 ? 1.75 : 1.35)
+          try {
+            player = mod.playGlass(canvas, logo, {
+              tileCss: tile,
+              maxDpr: window.matchMedia('(hover: none)').matches ? 1.5 : 2,
+              onDone: (box) => {
+                // The real mark takes the bare logo's exact place, then flies.
+                const mark = markRef.current
+                if (mark && box) {
+                  const c = canvas.getBoundingClientRect(), m = mark.getBoundingClientRect()
+                  const s = box.height / m.height
+                  const dx = c.left + box.left + box.width / 2 - (m.left + m.width / 2)
+                  const dy = c.top + box.top + box.height / 2 - (m.top + m.height / 2)
+                  mark.style.transition = 'none'
+                  mark.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`
+                  void mark.offsetWidth
+                  mark.style.transition = ''
+                }
+                setPhase((p) => p + ' handoff')
+                finish(G.swap)
+              },
+            })
+            at(G.open, () => setPhase('in open'))
+          } catch { spinInstead() }
         })
         .catch(fallback)
     }
     return () => {
+      dead = true
       timers.forEach(clearTimeout)
       if (player) player.stop()
       html.classList.remove('bw-preloading')
@@ -187,7 +190,8 @@ export function Preloader() {
                     mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);
                     mask-composite:intersect; }
         .pl-row.glass { --pl-g:min(40vw, 40vh, 360px); }
-        @media (max-width:599px) { .pl-row.glass { --pl-g:min(50vw, 40vh); } }
+        /* Smaller words on phones, so neither one touches the screen edge. */
+        @media (max-width:599px) { .pl-row.glass { --pl-g:min(50vw, 40vh); font-size:clamp(1.3rem, 6.6vw, 1.75rem); } }
         .pl-gap { width:var(--pl-g); flex:none; }   /* the canvas is opaque white, so the words sit clear of it */
         /* The mark leaves the row and waits at its centre, invisible, until the
            glass lets go of the logo. */
@@ -203,7 +207,7 @@ export function Preloader() {
         }
       `}</style>
       <div className="pl-bg" />
-      <div ref={rowRef} className={`pl-row${glass ? ' glass' : ''}`}>
+      <div className={`pl-row${glass ? ' glass' : ''}`}>
         <span className="pl-clip l"><span className="pl-word">Black</span></span>
         {glass && <canvas ref={canvasRef} className="pl-glass" />}
         {glass && <span className="pl-gap" />}
