@@ -55,12 +55,13 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
         .svc-work-kind { font-family:'Space Grotesk',sans-serif; font-size:.68rem; font-weight:600;
                          letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.55);
                          margin:.2rem 0 0; }
-        .svc-work-go { flex:none; width:34px; height:34px; border-radius:50%;
-                       border:1px solid rgba(255,255,255,.4); display:flex; align-items:center;
-                       justify-content:center; font-size:.9rem; color:#fff;
-                       transition:background .3s ease, border-color .3s ease, transform .3s cubic-bezier(.22,1,.36,1); }
-        .svc-work-card:hover .svc-work-go { background:#fff; border-color:#fff;
-                                            color:#000; transform:translate(3px,-3px); }
+        /* Same circle arrow as .sb-go in ServicesSection. Keep it a plain right
+           arrow: the diagonal character shows as an emoji on iPhones. */
+        .svc-work-go { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+                       border:1px solid rgba(255,255,255,.55); color:#fff;
+                       font-family:'Space Grotesk',sans-serif; font-size:1.05rem;
+                       transition:background .25s, color .25s, transform .35s cubic-bezier(.22,1,.36,1); }
+        @media (hover:hover) { .svc-work-card:hover .svc-work-go { background:#fff; color:#000000; transform:rotate(-45deg); } }
         .svc-work-card:focus-visible .svc-work-shot { outline:2px solid #fff; outline-offset:3px; }
         @media (prefers-reduced-motion: reduce){
           .svc-work-shot img, .svc-work-go { transition:none; }
@@ -112,7 +113,7 @@ export function ServicePage({ eyebrow, title, emph, intro, sections, faqs, work,
                         <p className="svc-work-name">{w.name}</p>
                         {w.kind && <p className="svc-work-kind">{w.kind}</p>}
                       </div>
-                      <span className="svc-work-go" aria-hidden="true">&#8599;</span>
+                      <span className="svc-work-go" aria-hidden="true">→</span>
                     </div>
                   </a>
                 ))}
